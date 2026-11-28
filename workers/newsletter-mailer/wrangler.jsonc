@@ -1,0 +1,35 @@
+/**
+ * Worker interno que envía el aviso de cada suscripción al newsletter con Cloudflare Email Sending.
+ *
+ * Existe aparte del sitio porque las Pages Functions no admiten el binding `send_email`: la función
+ * `functions/newsletter/api/suscribir.ts` lo llama por un Service Binding (`NEWSLETTER_MAILER`).
+ * No tiene URL pública (`workers_dev` y `preview_urls` apagados), así que solo se puede invocar
+ * desde ese binding.
+ *
+ * En el plan Workers Free solo se puede enviar a direcciones de destino verificadas de la cuenta
+ * (Email Service > Email Routing > Destination addresses), y esos envíos son gratis.
+ * https://developers.cloudflare.com/email-service/api/send-emails/workers-api/
+ */
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "divisioncero-newsletter-mailer",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "send_email": [
+    {
+      "name": "EMAIL",
+      // Remitente del dominio onboardeado en Email Service > Email Sending.
+      "allowed_sender_addresses": ["newsletter@divisioncero.com"]
+    }
+  ],
+  "vars": {
+    "NEWSLETTER_FROM": "newsletter@divisioncero.com"
+  },
+  // NEWSLETTER_TO (el Gmail verificado que recibe los avisos) es un secreto para no publicarlo en el repo:
+  //   wrangler secret put NEWSLETTER_TO   (o Settings > Variables and Secrets en el dashboard)
+  "observability": {
+    "enabled": true
+  }
+}

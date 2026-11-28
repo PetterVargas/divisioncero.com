@@ -9,30 +9,32 @@ Ruta en la aplicación: `/dashboard/risks`. Identifica, analiza y define el trat
 
 | Pestaña | Contenido |
 | --- | --- |
-| **Panel** | Mapa de calor (probabilidad × impacto), riesgos por nivel, estado y categoría, y los que superan el apetito de riesgo. Haz clic en una celda del mapa para filtrar. |
+| **Panel** | Indicadores (riesgos registrados, críticos por riesgo inherente, fuera del apetito por riesgo residual y en tratamiento), el **mapa de calor** (probabilidad × impacto) y el **proceso de gestión de riesgos**: cuántos hay en Identificación, Análisis, Evaluación, Tratamiento, Seguimiento y revisión, y Cerrados. Haz clic en una celda del mapa para filtrar. |
 | **Registro** | Todos los riesgos del equipo. Un riesgo puede relacionarse con controles, proyectos, activos, procesos, terceros y cualquier otro registro. |
 | **Excepciones** | Riesgos aceptados de forma temporal y documentada. |
 | **Relaciones** | Los vínculos de los riesgos con registros de otros módulos. |
 
-**Personalización:** Categorías, Enfoques, Amenazas, Vulnerabilidades, Propiedades y Criticidad.
+**Personalización:** Categorías, Enfoques, Amenazas, Vulnerabilidades, Propiedades y Criticidad. Amenazas, Vulnerabilidades y Propiedades ofrecen valores sugeridos para empezar (p. ej. *Malware*, *Error humano*, *Contraseñas débiles*, *Software sin parches*; y las propiedades Autenticidad, No repudio y Trazabilidad además de confidencialidad, integridad y disponibilidad). Una categoría o un enfoque que usan riesgos no se puede eliminar.
 
 ## Qué puedes hacer
 
 - Registrar riesgos con su amenaza, vulnerabilidad, consecuencia y propiedades afectadas (confidencialidad, integridad, disponibilidad u otras propias).
-- Calificar **probabilidad** e **impacto** (1 a 5) para obtener el riesgo **inherente** y, con los controles, el **residual**. La plataforma indica si el residual está dentro del apetito de riesgo y cuánto lo reducen los controles.
-- Elegir la opción de tratamiento y vincular el **plan de tratamiento** a un proyecto.
+- Calificar **probabilidad** e **impacto** (1 a 5) del riesgo **inherente** (sin controles) y del **residual** (con los controles actuales). El residual se califica a mano; la plataforma indica cuánto lo reducen los controles (*Los controles reducen el riesgo en un X %*) y si queda dentro del apetito de riesgo.
+- Elegir la opción de tratamiento y definir **cómo se remedia**: con un proyecto, una actividad de un proyecto o un enlace a otra herramienta (solo uno).
+- Indicar si el riesgo se originó en un [programa](/docs/ciberseguridad-empresarial/programas) o en uno de sus alcances, objetivos o almacenamientos.
 - Relacionar el riesgo con controles, proyectos, activos, procesos, terceros, políticas y más.
-- Documentar excepciones de riesgo.
+- Documentar excepciones de riesgo (ver más abajo).
 - Importar categorías, enfoques, riesgos y relaciones desde un único Excel.
 
 ## Campos principales
 
 | Campo | Descripción |
 | --- | --- |
-| Código / Título | Identificación del riesgo. |
-| Categoría | De la personalización del módulo. |
-| Enfoque de identificación | Cómo se identificó: basado en eventos o en activos (ISO/IEC 27005:2022) u otro propio. |
-| Responsable / Dueño del riesgo | Miembros del equipo. |
+| Código / Título | Identificación del riesgo. El código (`R-001`, `R-002`…) se asigna automáticamente. |
+| Categoría | De la personalización del módulo. Obligatoria. |
+| Enfoque de identificación | Cómo se identificó: basado en eventos o en activos (ISO/IEC 27005:2022, vienen precargados) u otro propio. Obligatorio. |
+| Responsable | Un miembro **o** un grupo de usuarios (solo uno). |
+| Dueño del riesgo | Miembro del equipo. |
 | Amenaza, Vulnerabilidad, Consecuencia | Escenario del riesgo. |
 | Propiedades afectadas | Confidencialidad, Integridad, Disponibilidad u otras. |
 | Probabilidad e impacto | Escala de 1 a 5 para el riesgo inherente y el residual. |
@@ -48,3 +50,32 @@ Ruta en la aplicación: `/dashboard/risks`. Identifica, analiza y define el trat
 | Medio | 5–9 |
 | Alto | 10–16 |
 | Crítico | 17–25 |
+
+## Escalas de probabilidad e impacto
+
+| Valor | Probabilidad | Impacto |
+| --- | --- | --- |
+| 1 | Rara | Insignificante |
+| 2 | Improbable | Menor |
+| 3 | Posible | Moderado |
+| 4 | Probable | Mayor |
+| 5 | Casi segura | Catastrófico |
+
+## Apetito de riesgo
+
+Un riesgo está **dentro del apetito** cuando su puntaje residual es **9 o menos** (nivel Bajo o Medio). Los que lo superan aparecen en el panel como *Fuera del apetito*.
+
+## Excepciones de riesgo
+
+Una excepción acepta un riesgo de forma temporal, fuera de su tratamiento.
+
+| Campo | Descripción |
+| --- | --- |
+| Código | Se asigna automáticamente (`REX-001`…). |
+| Justificación | Por qué se acepta el riesgo. |
+| Medidas compensatorias / Control compensatorio | Qué reduce el riesgo mientras dura la excepción. |
+| Solicitante y aprobador | El aprobador se registra automáticamente con quien aprueba o rechaza, y nunca puede ser el solicitante. |
+| Desde / Vence | Vigencia de la excepción. |
+| Estado | Solicitada, Aprobada, Rechazada o Cerrada. |
+
+Solo quien tiene el permiso de gestionar riesgos puede aprobar, rechazar o cambiar una excepción cerrada.

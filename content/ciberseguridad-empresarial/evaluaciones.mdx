@@ -21,11 +21,11 @@ Ruta en la aplicación: `/dashboard/assessments`. Disponible **sin plan** (prese
 ## Qué puedes hacer
 
 - **Presentar una evaluación**: desde el Panel, ponle nombre a la presentación y elige sus **asesores** (usuarios o grupos). Los asesores registran el feedback y los hallazgos.
-- **Crear evaluaciones propias**: define nombre, descripción, guía y orden; agrega dominios y preguntas, y márcala como **Publicada** para poder presentarla.
-- **Diseñar preguntas**: cada pregunta pertenece a un dominio y puede ser de selección única, selección múltiple o Sí/No, con puntos por opción y una guía opcional para quien responde.
+- **Crear evaluaciones propias**: define nombre, descripción, guía y orden; agrega dominios y preguntas, y pásala de **Borrador** a **Publicada** para poder presentarla.
+- **Diseñar preguntas**: cada pregunta pertenece a un dominio y tiene una guía opcional para quien responde. Tipos: *Opción múltiple, única respuesta*, *Selección múltiple* y *Sí / No* (cada opción vale de 0 a 100 puntos, con al menos dos opciones y sin repetirlas), y *Fecha* y *Respuesta abierta*, que no suman puntaje.
 - **Definir el modelo**: cada nivel empieza en un porcentaje del puntaje máximo (**Desde %**). Agrega un nivel que empiece en 0 % para que todo puntaje tenga nivel.
-- **Revisar resultados**: puntaje, nivel, fechas de inicio y finalización, y quién la presentó; abre el reporte de cada respuesta.
-- **Registrar feedback y hallazgos**: recomendaciones generales y por respuesta; hallazgos con título, descripción, dueños, fecha de expiración y preguntas asociadas.
+- **Revisar resultados**: puntaje, nivel, estado (**En curso** o **Finalizada**), fechas de inicio y finalización, y quién la presentó; abre el reporte de cada respuesta. Una presentación en curso se retoma con **Continuar**.
+- **Registrar feedback y hallazgos** sobre una presentación **Finalizada**: recomendaciones generales y por respuesta; hallazgos con título, descripción, dueños, fecha de expiración, preguntas asociadas y estado (Abierto, En progreso, Cerrado o Riesgo aceptado; todos empiezan Abiertos). Los registran sus asesores o quien gestiona las evaluaciones; quien la presentó nunca puede revisarla, y una vez finalizada solo los gestores cambian los asesores.
 - **Importar** evaluaciones, dominios y preguntas desde Excel.
 
 ## Cómo se calcula el puntaje

@@ -1,6 +1,6 @@
 ---
 title: Panel
-description: "El panel del equipo: resumen de la actividad de todos los módulos y calendario de compromisos."
+description: "El panel del equipo: accesos directos a los módulos y calendario de compromisos, hallazgos y revisiones."
 ---
 
 Ruta en la aplicación: `/dashboard`. Es la página de inicio de la cuenta de empresa.
@@ -9,12 +9,17 @@ Ruta en la aplicación: `/dashboard`. Es la página de inicio de la cuenta de em
 
 | Pestaña | Contenido |
 | --- | --- |
-| **Resumen** | Un resumen de la actividad y el estado del equipo en todos los módulos: indicadores principales y accesos directos. Disponible sin plan. |
+| **Resumen** | Accesos directos a los módulos que tu rol puede abrir. Disponible sin plan. |
 | **Calendario** | Los compromisos del equipo (revisiones, vencimientos, entregas). Requiere plan. |
 
 ## Calendario
 
-Un **compromiso** ocurre una vez o se repite con una frecuencia entre una fecha de inicio y una de fin.
+El calendario se ve por **Mes** o por **Año**, con la agenda de *Este mes*. Además de los compromisos del equipo muestra, de forma automática:
+
+- Los **hallazgos** (de evaluaciones), marcados como por vencer, vencidos o cerrados / con riesgo aceptado.
+- Las **revisiones de programa** de [Programas](/docs/ciberseguridad-empresarial/programas).
+
+Un **compromiso** ocurre una vez o se repite con una frecuencia entre una fecha de inicio y una de fin. Un compromiso recurrente necesita fecha de fin y puede repetirse durante máximo **10 años**; al eliminarlo se eliminan todas sus repeticiones. Crean y editan compromisos los roles Seguridad, Riesgos, Cumplimiento y Colaborador, además de propietarios y administradores.
 
 **Qué puedes hacer**
 

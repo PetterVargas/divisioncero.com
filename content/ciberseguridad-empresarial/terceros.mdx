@@ -9,17 +9,17 @@ Ruta en la aplicación: `/dashboard/third-parties`. Proveedores, aliados y demá
 
 | Pestaña | Contenido |
 | --- | --- |
-| **Panel** | Terceros por tipo y criticidad, próximas revisiones y evaluaciones pendientes. |
+| **Panel** | Revisiones vencidas, próximas revisiones (60 días), terceros sin evaluación asignada, y gráficos por requisito de evaluación y por tipo. |
 | **Terceros** | El listado de terceros. |
 | **Relaciones** | Vínculos con riesgos, flujos de datos, activos, contratos y otros registros. |
 
-**Personalización:** Tipos (solo los propietarios los definen) y Criticidad.
+**Personalización:** Tipos (sugeridos: Proveedor de software, Proveedor de servicios en la nube, Proveedor de servicios gestionados, Proveedor de hardware, Consultor, Socio comercial y Otro; los definen quienes gestionan terceros) y Criticidad.
 
 ## Qué puedes hacer
 
-- Registrar terceros con código, nombre, descripción, tipo, **contacto** (el miembro del equipo que gestiona la relación) y responsable.
-- Definir sus **obligaciones** con tipo y fuente.
-- Indicar si **requiere evaluación** y asignar una evaluación del módulo [Evaluaciones](/docs/ciberseguridad-empresarial/evaluaciones) (del equipo o global publicada).
-- Llevar el ciclo de revisión con **última** y **próxima revisión**.
+- Registrar terceros con nombre, descripción, tipo y **contacto del tercero** (el miembro del equipo que gestiona la relación). El código (`TER-001`…) se asigna automáticamente.
+- Definir sus **obligaciones** con tipo (Legal, Regulatoria, Contractual o Interna), fuente y responsable (obligatorio). Las obligaciones también aparecen en [Negocios → Obligaciones](/docs/ciberseguridad-empresarial/negocios).
+- Indicar si **requiere evaluación** (Sí, Sin definir o No) y, cuando es Sí, asignar una evaluación del módulo [Evaluaciones](/docs/ciberseguridad-empresarial/evaluaciones) (del equipo o global publicada).
+- Llevar el ciclo de revisión con **última** y **próxima revisión** (que no puede ser anterior a la última).
 - Publicar terceros como **subprocesadores** en el [Trust Center](/docs/ciberseguridad-empresarial/trust-center).
 - Importar terceros desde Excel.

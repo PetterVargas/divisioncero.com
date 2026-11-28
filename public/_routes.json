@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/herramientas/api/*"],
+  "include": ["/herramientas/api/*", "/newsletter/api/*"],
   "exclude": []
 }

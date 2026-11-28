@@ -9,7 +9,7 @@ Ruta en la aplicación: `/dashboard/business`. Modela la organización para darl
 
 | Pestaña | Contenido |
 | --- | --- |
-| **Panel** | Resumen de la estructura de la organización. |
+| **Panel** | Registros sin responsable, obligaciones por tipo, procesos por unidad de negocio, y las relaciones, gaps y riesgos abiertos vinculados a la organización. |
 | **Compañías** | Las compañías de tu organización y sus programas, productos, unidades de negocio y obligaciones. |
 | **Productos** | Productos y servicios; uno puede pertenecer a varias compañías. |
 | **Unidades de negocio** | Áreas de las compañías; agrupan sus procesos. |
@@ -18,13 +18,14 @@ Ruta en la aplicación: `/dashboard/business`. Modela la organización para darl
 | **Obligaciones** | Requisitos legales, regulatorios, contractuales o internos que deben cumplir tus compañías. |
 | **Relaciones** | Vínculos con riesgos, controles, políticas y otros registros. |
 
-**Personalización:** Etapas y Criticidad.
+**Personalización:** Etapas (de las compañías; sugeridas: Prospecto, En incorporación, Activa e Inactiva), Tipos de obligación (sugeridos: Legal, Regulatoria, Contractual e Interna), Estados de rol (Activo e Inactivo) y Criticidad (Baja, Media, Alta y Crítica).
 
 ## Qué puedes hacer
 
 - Registrar compañías con identificación tributaria, país y responsable.
 - Vincular productos, unidades de negocio, programas y obligaciones a una o varias compañías.
+- Organizar las unidades de negocio en jerarquía: cada una puede **depender de** otra (o ser de nivel superior) y ver las unidades que dependen de ella.
 - Crear procesos dentro de una unidad de negocio (primero registra la unidad); se usan en el BIA de [Continuidad](/docs/ciberseguridad-empresarial/continuidad) y en riesgos.
-- Documentar roles con responsabilidades y competencias.
-- Registrar obligaciones con tipo y fuente.
+- Documentar roles con responsabilidades, competencias y estatus.
+- Registrar obligaciones con tipo y fuente. Si eliminas un tipo, sus obligaciones quedan *Sin tipo*. Las obligaciones de [Terceros](/docs/ciberseguridad-empresarial/terceros) también aparecen aquí.
 - Importar todo desde un único Excel con sus vínculos.

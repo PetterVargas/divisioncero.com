@@ -806,4 +806,219 @@ export const toolFaqs: Record<string, Faq[]> = {
         'El Kudo Framework de DivisionCero define los dominios y controles; el workflow ayuda a ver cómo esos procesos se llevan a la operación.',
     },
   ],
+  '/analizador-encabezados-correo': [
+    {
+      question: '¿Qué es el encabezado de un correo y cómo lo copio?',
+      answer:
+        'Es la parte técnica del mensaje que normalmente no ves: los servidores por los que pasó (líneas Received), el remitente real, los resultados de SPF, DKIM y DMARC y otros datos. En Gmail se ve con el menú ⋮ → «Mostrar original»; en Outlook, en «Ver detalles del mensaje» o «Propiedades»; en Apple Mail, en «Visualización» → «Mensaje» → «Todos los encabezados». También puedes cargar el archivo .eml.',
+    },
+    {
+      question: '¿Cómo sé si un correo es phishing con su encabezado?',
+      answer:
+        'Las señales más fuertes son que DMARC falle, que el nombre visible del remitente contenga otra dirección, que las respuestas vayan a un dominio distinto (Reply-To) o que el mensaje salga de servidores que no tienen relación con la empresa que dice enviarlo. La herramienta marca cada una, pero un encabezado limpio no garantiza que el contenido sea legítimo: verifica siempre por otro medio antes de pagar o entregar datos.',
+    },
+    {
+      question: '¿El encabezado que pego se envía a algún servidor?',
+      answer:
+        'No. El análisis se hace en tu navegador y el texto no sale de tu equipo. Solo si haces clic en una IP se abre su consulta de reputación en AbuseIPDB, un sitio externo.',
+    },
+    {
+      question: '¿Qué tan confiable es la IP de origen?',
+      answer:
+        'Las líneas Received se agregan de abajo hacia arriba y las más antiguas las puede escribir el propio remitente, así que podrían ser falsas. Las más confiables son las que agregó tu proveedor de correo (las de más arriba). La IP de origen es la primera IP pública de la ruta o la que indica X-Originating-IP; en servicios como Gmail suele ser la del servidor del proveedor y no la del usuario.',
+    },
+  ],
+  '/seguridad-correo-dominio': [
+    {
+      question: '¿Qué son SPF, DKIM y DMARC?',
+      answer:
+        'Son tres registros DNS que protegen un dominio contra la suplantación de correo. SPF lista los servidores autorizados a enviar correo del dominio; DKIM firma criptográficamente cada mensaje; y DMARC le dice al receptor qué hacer si un mensaje falla esas pruebas (nada, enviarlo a spam o rechazarlo) y a quién enviar reportes.',
+    },
+    {
+      question: '¿Por qué no encuentra mi DKIM si sí lo tengo configurado?',
+      answer:
+        'Las claves DKIM se publican en un nombre que incluye un «selector» (por ejemplo selector1._domainkey.tudominio.com) y no hay forma de listarlos todos. La herramienta prueba los selectores más comunes; si usas uno propio, búscalo en el valor «s=» del encabezado DKIM-Signature de un correo enviado desde tu dominio y escríbelo en el campo de selector. Mientras no se encuentre, DKIM no cuenta en la nota.',
+    },
+    {
+      question: '¿Cómo se calcula la nota?',
+      answer:
+        'Suma puntos por SPF (25), DMARC (35, según la política: reject, quarantine o none), DKIM (20, si se encuentra), MTA-STS (8), TLS-RPT (5) y DNSSEC (7), y la convierte en un puntaje de 0 a 100 y una letra de la A a la F. MTA-STS y TLS-RPT solo cuentan si el dominio recibe correo. BIMI se muestra pero no suma.',
+    },
+    {
+      question: '¿Desde dónde se hacen las consultas DNS?',
+      answer:
+        'Desde tu navegador, con DNS sobre HTTPS a Cloudflare y, si falla, a Google. Solo se envían los nombres DNS consultados (por ejemplo _dmarc.tudominio.com); DivisionCero no recibe ni guarda nada.',
+    },
+  ],
+  '/extractor-iocs': [
+    {
+      question: '¿Qué es un IOC o indicador de compromiso?',
+      answer:
+        'Es un dato técnico que indica que un sistema pudo ser atacado: la IP o el dominio de un servidor de comando y control, la URL de descarga de un malware, el hash de un archivo malicioso o el correo usado en una campaña de phishing. Se comparten entre equipos de seguridad para buscarlos en logs y bloquearlos.',
+    },
+    {
+      question: '¿Qué significa defang y refang?',
+      answer:
+        'Defang es «desactivar» un indicador para que no se convierta en un enlace clicable al compartirlo, por ejemplo hxxps://malicioso[.]com. Refang es lo contrario. La herramienta reconoce los indicadores desactivados al leer el texto y te deja exportarlos desactivados o tal cual.',
+    },
+    {
+      question: '¿Qué tipos de indicadores reconoce?',
+      answer:
+        'URLs, dominios, direcciones IPv4 e IPv6 (marcando las privadas), correos, hashes MD5, SHA-1, SHA-256 y SHA-512, identificadores CVE, técnicas y tácticas de MITRE ATT&CK y nombres de archivo con extensiones habituales del malware (.exe, .ps1, .docm y otras).',
+    },
+    {
+      question: '¿El texto se envía a algún servicio?',
+      answer:
+        'No: la extracción se hace en tu navegador. Cada indicador tiene un botón para consultarlo en VirusTotal, NVD o MITRE ATT&CK, pero solo se envía si haces clic en él.',
+    },
+  ],
+  '/contrasena-filtrada': [
+    {
+      question: '¿Cómo puede revisar mi contraseña sin enviarla?',
+      answer:
+        'Usa k-anonimato: tu navegador calcula el hash SHA-1 de la contraseña y solo envía sus 5 primeros caracteres al servicio Pwned Passwords de Have I Been Pwned. El servicio responde con todos los hashes que empiezan igual (cientos) y la comparación se hace en tu equipo, así que nadie sabe qué contraseña revisaste.',
+    },
+    {
+      question: '¿Qué hago si mi contraseña aparece filtrada?',
+      answer:
+        'Deja de usarla. Cámbiala en todas las cuentas donde la uses por una contraseña única y larga, idealmente creada con un gestor de contraseñas, y activa la verificación en dos pasos. Aunque la filtración no haya sido de tu cuenta, los atacantes prueban primero las contraseñas filtradas.',
+    },
+    {
+      question: 'Si no aparece, ¿es una contraseña segura?',
+      answer:
+        'No necesariamente. Que no esté en filtraciones conocidas no evita que sea corta o predecible. Revisa también su fortaleza con el analizador de contraseñas y usa contraseñas distintas en cada servicio.',
+    },
+  ],
+  '/decodificador-jwt': [
+    {
+      question: '¿Qué es un JWT?',
+      answer:
+        'Un JSON Web Token es un formato para transmitir información firmada entre sistemas, muy usado en inicios de sesión y APIs (OAuth 2.0 y OpenID Connect). Tiene tres partes separadas por puntos: el encabezado, el contenido (claims como el usuario, los permisos y la expiración) y la firma.',
+    },
+    {
+      question: '¿El contenido de un JWT está cifrado?',
+      answer:
+        'No. En un JWT firmado (JWS) el contenido solo está codificado en Base64URL y cualquiera que tenga el token lo puede leer. La firma garantiza que no fue modificado, no que sea secreto. Por eso un JWT no debe llevar contraseñas ni datos sensibles. Los tokens cifrados (JWE, de cinco partes) no se pueden leer sin la clave.',
+    },
+    {
+      question: '¿Qué fallos de seguridad detecta?',
+      answer:
+        'Tokens sin firma (alg «none»), firmas vacías, tokens expirados o sin fecha de expiración, vidas útiles muy largas, fechas en el futuro, ausencia de audiencia (aud), datos sensibles en el contenido y encabezados jku, x5u o jwk que pueden permitir firmar con una clave del atacante.',
+    },
+    {
+      question: '¿Es seguro pegar mi token aquí?',
+      answer:
+        'El token se decodifica y la firma se verifica en tu navegador con Web Crypto; nada se envía a un servidor. Aun así, un token vigente da acceso a la cuenta, así que evita pegar tokens de producción y no pegues nunca claves privadas: para verificar basta la clave pública.',
+    },
+  ],
+  '/analizador-url': [
+    {
+      question: '¿Abre la herramienta el enlace que pego?',
+      answer:
+        'No. El análisis es estático: separa y examina el texto de la URL en tu navegador sin visitarla. Solo si haces clic en «Consultar antigüedad del dominio» se envía el dominio a RDAP (rdap.org), y los botones de VirusTotal y urlscan.io abren esos servicios externos con el dominio.',
+    },
+    {
+      question: '¿Qué trucos de phishing detecta?',
+      answer:
+        'El nombre de una marca puesto en otro dominio (bancolombia.com.seguridad-verificacion.xyz), texto antes de «@» que se ignora, IPs escritas de forma ofuscada, letras de otros alfabetos que imitan a las latinas (homógrafos con Punycode), acortadores, redirecciones escondidas en los parámetros, extensiones de dominio muy usadas en fraudes, demasiados subdominios y archivos ejecutables en la ruta.',
+    },
+    {
+      question: '¿Cuál es el «dominio real» de una URL?',
+      answer:
+        'Es la parte que se compra al registrador: las dos últimas etiquetas del nombre (o tres en extensiones como .com.co o .com.mx). Todo lo que va a la izquierda son subdominios que el dueño de ese dominio puede inventar libremente, por eso «paypal.com.cuenta-segura.top» pertenece a cuenta-segura.top y no a PayPal.',
+    },
+    {
+      question: 'Si la URL no tiene alertas, ¿es segura?',
+      answer:
+        'No necesariamente. Un dominio legítimo puede estar comprometido o una página nueva puede no tener señales en su dirección. Comprueba también su reputación (VirusTotal, urlscan.io), su antigüedad y si el mensaje que la trajo era esperado.',
+    },
+  ],
+  '/calculadora-cvss': [
+    {
+      question: '¿Qué es CVSS?',
+      answer:
+        'El Common Vulnerability Scoring System es el estándar de FIRST para medir la gravedad técnica de una vulnerabilidad con un puntaje de 0 a 10. Lo usan NVD, los fabricantes y los equipos de seguridad para priorizar parches. El puntaje base describe la vulnerabilidad; el de amenaza (temporal en 3.1) ajusta según si hay exploit; y el ambiental, según tu entorno.',
+    },
+    {
+      question: '¿Qué cambia entre CVSS 3.1 y CVSS 4.0?',
+      answer:
+        'CVSS 4.0 (2023) separa el impacto en el sistema vulnerable del impacto en otros sistemas, agrega los requisitos del ataque (AT) y distingue la interacción pasiva de la activa. Reemplaza las métricas temporales por la madurez del exploit (amenaza) y suma métricas suplementarias que informan pero no cambian el puntaje. Su puntaje se obtiene de una tabla oficial de FIRST en lugar de una fórmula. CVSS 3.1 sigue siendo el más usado en NVD y en muchos fabricantes, por eso la calculadora ofrece ambos.',
+    },
+    {
+      question: '¿Qué significa cada rango de puntaje?',
+      answer:
+        '0 es Ninguna; de 0,1 a 3,9, Baja; de 4,0 a 6,9, Media; de 7,0 a 8,9, Alta; y de 9,0 a 10, Crítica. Es una medida de gravedad técnica, no de riesgo: una vulnerabilidad crítica en un sistema aislado puede ser menos urgente que una media expuesta a Internet.',
+    },
+    {
+      question: '¿Puedo pegar el vector de un CVE?',
+      answer:
+        'Sí. Pega el vector (por ejemplo CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H o uno que empiece por CVSS:4.0/) en el campo superior: la calculadora elige la versión, marca cada métrica, calcula el puntaje y puedes ajustar las métricas de amenaza, temporales o ambientales a tu caso. También acepta vectores 3.0.',
+    },
+  ],
+  '/encabezados-seguridad-http': [
+    {
+      question: '¿Qué son los encabezados de seguridad HTTP?',
+      answer:
+        'Son instrucciones que el servidor envía al navegador junto con la página para activar protecciones: HSTS obliga a usar HTTPS, Content-Security-Policy limita qué scripts pueden ejecutarse (contra XSS), X-Frame-Options o frame-ancestors impiden el clickjacking, y los atributos Secure, HttpOnly y SameSite protegen las cookies de sesión.',
+    },
+    {
+      question: '¿Cómo hace la consulta la herramienta?',
+      answer:
+        'Un servidor de DivisionCero hace una sola petición GET a la página, como lo haría un navegador, sigue las redirecciones y lee los encabezados sin descargar el contenido. Solo admite sitios públicos por los puertos 80 y 443, pide una verificación anti-bots y no guarda nada.',
+    },
+    {
+      question: '¿Cómo se calcula la nota?',
+      answer:
+        'Suma puntos por HTTPS (10), HSTS (20), Content-Security-Policy (25, menos si permite scripts inseguros), protección contra clickjacking (10), X-Content-Type-Options (10), Referrer-Policy (10), Permissions-Policy (5), Cross-Origin-Opener-Policy (5) y cookies seguras (5), y lo convierte en una nota de A+ a F. Las versiones de software expuestas se muestran aparte.',
+    },
+    {
+      question: '¿Por qué otra página del mismo sitio da un resultado distinto?',
+      answer:
+        'Cada respuesta puede llevar encabezados diferentes: la portada, el inicio de sesión o una API pueden configurarse por separado. Revisa las páginas más sensibles, como la de inicio de sesión.',
+    },
+  ],
+  '/subdominios-certificados': [
+    {
+      question: '¿Qué es Certificate Transparency?',
+      answer:
+        'Es un sistema de registros públicos donde las autoridades de certificación deben anotar cada certificado TLS que emiten. Como cada certificado lista los nombres que protege, los registros revelan subdominios que existieron aunque no estén enlazados en ningún sitio. crt.sh permite buscarlos.',
+    },
+    {
+      question: '¿Para qué sirve encontrar subdominios?',
+      answer:
+        'Para conocer la superficie de ataque de una organización: servidores de pruebas, paneles de administración, VPN o servicios olvidados. Los subdominios que ya no resuelven pero apuntaron a servicios externos (nube, CDN, SaaS) pueden quedar expuestos a toma de subdominio. Úsalo solo con dominios propios o con autorización.',
+    },
+    {
+      question: '¿Por qué tarda o falla la búsqueda?',
+      answer:
+        'crt.sh es un servicio gratuito y público que a veces se satura, sobre todo con dominios que tienen miles de certificados. Si falla, intenta de nuevo en unos minutos o marca «solo certificados vigentes» para reducir la consulta.',
+    },
+    {
+      question: '¿Qué datos se envían?',
+      answer:
+        'El dominio, desde tu navegador a crt.sh. Si usas «Comprobar cuáles resuelven en DNS», cada nombre se consulta con DNS sobre HTTPS en Cloudflare o Google. DivisionCero no recibe ni guarda nada.',
+    },
+  ],
+  '/calculadora-subredes': [
+    {
+      question: '¿Qué es la notación CIDR?',
+      answer:
+        'Es la forma de escribir una red como dirección y prefijo, por ejemplo 192.168.1.0/24: el /24 indica que los primeros 24 bits identifican la red y los 8 restantes, los equipos. Equivale a la máscara 255.255.255.0 y da 256 direcciones.',
+    },
+    {
+      question: '¿Por qué los hosts utilizables son dos menos que las direcciones?',
+      answer:
+        'En IPv4 la primera dirección identifica la red y la última es la de broadcast, así que no se asignan a equipos. Las excepciones son /31, que se usa en enlaces punto a punto y aprovecha ambas, y /32, que es una sola dirección. En IPv6 no hay broadcast.',
+    },
+    {
+      question: '¿Para qué sirve convertir un rango a CIDR?',
+      answer:
+        'Muchos firewalls, listas de acceso, registros SPF y servicios en la nube solo aceptan bloques CIDR. La herramienta calcula la menor cantidad de bloques que cubren exactamente un rango como 192.168.1.10–192.168.1.20.',
+    },
+    {
+      question: '¿Funciona con IPv6?',
+      answer:
+        'Sí. Calcula redes, subredes, rangos y pertenencia en IPv6, muestra la dirección comprimida y expandida, e indica tipos como documentación, local única (ULA) o enlace local. Todo se calcula en tu navegador.',
+    },
+  ],
 };

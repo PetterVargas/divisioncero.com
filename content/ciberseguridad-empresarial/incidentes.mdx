@@ -9,7 +9,7 @@ Ruta en la aplicación: `/dashboard/incidents`. Registra y gestiona los incident
 
 | Pestaña | Contenido |
 | --- | --- |
-| **Panel** | Incidentes por estado, categoría y criticidad; abiertos y tiempos de resolución. |
+| **Panel** | Indicadores (abiertos, abiertos de criticidad alta o crítica, abiertos sin responsable y cerrados con lecciones aprendidas) y gráficos de incidentes por fase y por categoría. |
 | **Incidentes** | El registro de incidentes. |
 | **Relaciones** | Vínculos con activos, riesgos, controles, proyectos y otros registros. |
 
@@ -17,11 +17,13 @@ Ruta en la aplicación: `/dashboard/incidents`. Registra y gestiona los incident
 
 ## Qué puedes hacer
 
-- **Reportar** un incidente (cualquier miembro puede hacerlo): qué ocurrió, cómo se detectó, fechas de ocurrencia y detección, activos afectados, impacto y si involucra datos personales.
-- **Gestionarlo por fases**: contención, erradicación y recuperación, hasta la fecha de resolución.
-- Definir un **plan de acción** con sus acciones, proyecto relacionado, herramienta, enlace y fecha objetivo.
+- **Reportar** un incidente (todos los roles salvo Auditor y Lector): qué ocurrió, categoría y cómo se detectó (obligatorios), fechas de ocurrencia y detección, activos afectados, impacto y si involucra datos personales. La ocurrencia no puede ser posterior a la detección.
+- **Gestionarlo por fases**: el formulario tiene las secciones Registro, Gestión, Plan de acción y Lecciones. Avanza por contención, erradicación y recuperación hasta la fecha de resolución, que no puede ser anterior a la detección. Un estado que **cierra el incidente** exige la fecha de resolución.
+- Definir un **plan de acción**: *Sin definir*, *En este incidente* (las acciones y la fecha objetivo), *Proyecto del equipo* (elige el proyecto) u *Otra herramienta* (nombre y enlace http/https).
 - Cerrar con **causa raíz**, **lecciones aprendidas** y **mejoras a implementar**.
 - Importar incidentes desde Excel.
+
+Eliminar incidentes y editar los catálogos requiere el permiso de gestionar incidentes (Propietario, Administrador y Seguridad).
 
 ## Valores por defecto
 
@@ -29,4 +31,4 @@ Ruta en la aplicación: `/dashboard/incidents`. Registra y gestiona los incident
 | --- | --- |
 | Categoría | Malware, Phishing / ingeniería social, Acceso no autorizado, Fuga de datos, Denegación de servicio, Pérdida o robo de equipo, Error de configuración, Uso indebido interno, Otro. |
 | Detección | Monitoreo / alerta, Reporte de un usuario, Tercero o proveedor, Auditoría o revisión, Otro. |
-| Estado | Reportado, En análisis, En contención, En erradicación, En recuperación, Cerrado. |
+| Estado | Reportado, En análisis, En contención, En erradicación, En recuperación, Cerrado (el único que cierra el incidente). |

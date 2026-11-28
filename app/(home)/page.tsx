@@ -31,6 +31,8 @@ const sliderToolSlugs = [
   'checklist-buenas-practicas-equipo', 'checklist-incidente-seguridad', 'flujo-autenticacion-autorizacion',
   'detector-codigo-vulnerable', 'cifrado-pgp', 'que-es-pii', 'que-es-grooming', 'que-es-sexting', 'que-es-sextorsion',
   'generador-y-validador-hash-archivo', 'analizador-metadatos', 'visor-hexadecimal',
+  'analizador-encabezados-correo', 'seguridad-correo-dominio', 'extractor-iocs', 'contrasena-filtrada', 'decodificador-jwt',
+  'analizador-url', 'calculadora-cvss', 'encabezados-seguridad-http', 'subdominios-certificados', 'calculadora-subredes',
 ];
 
 function getSliderTools(): SliderTool[] {

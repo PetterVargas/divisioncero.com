@@ -1,9 +1,9 @@
 ---
 title: API de la plataforma
-description: "Lee y escribe los registros de ciberseguridad de tu equipo (riesgos, incidentes, controles, políticas, activos, terceros, proyectos y hallazgos de auditoría) desde tus propios sistemas."
+description: "Lee los registros de todos los módulos de tu equipo y crea o actualiza riesgos e incidentes desde tus propios sistemas, con una API REST sobre JSON."
 ---
 
-La API pública de DivisionCero expone los registros de un equipo como REST sobre JSON. Cada endpoint de esta sección incluye su esquema completo, ejemplos de código y un _playground_ para probarlo con tu propia llave.
+La API pública de DivisionCero expone los registros de un equipo como REST sobre JSON: todos los módulos se pueden leer y los riesgos e incidentes también se pueden crear y actualizar. Cada endpoint de esta sección incluye su esquema completo, ejemplos de código y un _playground_ para probarlo con tu propia llave.
 
 ```txt title="URL base"
 https://app.divisioncero.com/api/v1
@@ -11,7 +11,7 @@ https://app.divisioncero.com/api/v1
 
 ## Autenticación
 
-Toda llamada requiere una **llave de API del equipo**. Créala en la configuración del equipo (**Settings → API**) y envíala en la cabecera `Authorization`:
+Toda llamada requiere una **llave de API del equipo**. Créala en la configuración del equipo (**Configuración → API**) y envíala en la cabecera `Authorization`:
 
 ```bash
 curl https://app.divisioncero.com/api/v1/risks \
@@ -24,16 +24,33 @@ La llave determina el equipo y qué puede leer o escribir: ningún endpoint reci
 
 Al crear la llave eliges sus permisos. Cada endpoint indica en su descripción el permiso que requiere; si la llave no lo tiene, la respuesta es `403`.
 
-| Módulo | Lectura | Escritura |
-| --- | --- | --- |
-| Riesgos | `risks.read` | `risks.write` |
-| Incidentes | `incidents.read` | `incidents.write` |
-| Controles | `controls.read` | — |
-| Políticas | `policies.read` | — |
-| Activos | `assets.read` | — |
-| Terceros | `third_parties.read` | — |
-| Proyectos | `projects.read` | — |
-| Hallazgos de auditoría | `audits.read` | — |
+Solo puedes conceder a una llave los permisos que tiene tu rol. Además eliges su **vencimiento**: 30 días, 90 días, 1 año o sin vencimiento.
+
+| Módulo | Permiso | Escritura | Recursos |
+| --- | --- | --- | --- |
+| Riesgos | `risks.read` | `risks.write` | `risks`, `risk-exceptions` |
+| Incidentes | `incidents.read` | `incidents.write` | `incidents` |
+| Controles | `controls.read` | — | `controls`, `control-gaps` |
+| Políticas | `policies.read` | — | `policies`, `policy-requests`, `policy-exceptions` |
+| Frameworks | `frameworks.read` | — | `frameworks`, `compliance-exceptions` |
+| Auditoría | `audits.read` | — | `audits`, `audit-findings` |
+| Evaluaciones | `assessments.read` | — | `assessment-results`, `assessment-recommendations`, `assessment-findings` |
+| Activos | `assets.read` | — | `assets` |
+| Data | `data.read` | — | `data-inventory`, `data-flows` |
+| Terceros | `third_parties.read` | — | `third-parties` |
+| Proyectos | `projects.read` | — | `projects`, `project-activities` |
+| Programas | `programs.read` | — | `programs`, `program-scopes`, `program-objectives`, `program-storage` |
+| Negocios | `business.read` | — | `companies`, `products`, `business-units`, `business-processes`, `obligations` |
+| Continuidad | `continuity.read` | — | `continuity-plans`, `impact-analyses`, `continuity-tests` |
+| Revisión de cuentas | `access_reviews.read` | — | `access-review-campaigns`, `access-review-accounts` |
+| Calendario | `calendar.read` | — | `calendar-commitments` |
+| Soporte | `support.manage` | — | `support-contacts` |
+
+<Callout>
+Soporte no tiene un permiso de solo lectura: la llave necesita `support.manage`, aunque la API solo lee esos registros.
+</Callout>
+
+Cada recurso tiene dos operaciones de lectura: `GET /<recurso>` (listado) y `GET /<recurso>/{id}` (un registro).
 
 ## Paginación y filtros
 
@@ -97,3 +114,11 @@ Los errores responden con un cuerpo JSON con `code`, `status` y `message`:
 | `409` | `CONFLICT` | El registro ya existe (por ejemplo, un código repetido). |
 | `429` | `TOO_MANY_REQUESTS` | Se superó el límite de solicitudes. |
 | `500` | `INTERNAL_SERVER_ERROR` | Error inesperado. |
+
+## Especificación OpenAPI
+
+El documento OpenAPI de la API está en `https://app.divisioncero.com/api/v1/openapi.json` y su referencia interactiva en `https://app.divisioncero.com/api/v1/docs`. Úsalo para generar clientes o importar la API en herramientas como Postman.
+
+<Callout>
+Si prefieres trabajar con un asistente de IA en lugar de programar contra la API, conéctalo por [MCP](/docs/ciberseguridad-empresarial/configuracion#mcp): ofrece las mismas lecturas y escrituras con los permisos de tu rol.
+</Callout>

@@ -48,6 +48,7 @@ export const textos = {
     title: 'Ciberseguridad para el día a día',
     searchPlaceholder: 'Buscar una herramienta...',
     noResults: 'No se encontraron herramientas para “{query}”.',
+    approximateResults: 'Ninguna herramienta coincide con todo “{query}”; estas se parecen:',
     byCategoryTitle: 'Explora por categoría',
     byCategorySubtitle: 'Filtra las herramientas según lo que necesites resolver.',
     allCategories: 'Todas',

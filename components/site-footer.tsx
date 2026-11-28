@@ -54,7 +54,7 @@ const footerColumns: { title: string; links: FooterLink[] }[] = [
       { text: 'Términos de Servicio', url: '/legal/terminos-de-servicio' },
       { text: 'Política de Privacidad', url: '/legal/politica-de-privacidad' },
       { text: 'Política de Cookies', url: '/legal/politica-de-cookies' },
-      { text: 'Centro de Confianza', url: '/legal/trust-center' },
+      { text: 'Centro de Confianza', url: 'https://trust.divisioncero.com' },
     ],
   },
   {

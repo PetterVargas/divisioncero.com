@@ -9,10 +9,10 @@ Ruta en la aplicación: `/dashboard/trust-center`. Publica una página de confia
 
 | Pestaña | Contenido |
 | --- | --- |
-| **Configuración** | Dirección pública, publicación, título, descripción, email de contacto, sitio web y dominio personalizado. |
+| **Configuración** | El perfil (dirección pública, publicación, título, descripción, email de contacto y sitio web) y el dominio personalizado. Para empezar, guarda el perfil con **Crear Trust Center**. |
 | **Contenido** | Qué secciones se muestran y qué registros incluye cada una. |
 | **Preguntas frecuentes** | Preguntas y respuestas visibles en la página. |
-| **Solicitudes** | Las solicitudes de acceso a documentos restringidos. |
+| **Solicitudes** | Las solicitudes de acceso a documentos restringidos. Solo la ven quienes gestionan el Trust Center, porque contiene datos personales. |
 
 ## Secciones de contenido
 
@@ -20,12 +20,34 @@ Ruta en la aplicación: `/dashboard/trust-center`. Publica una página de confia
 | --- | --- |
 | **Cumplimiento** | Frameworks adoptados por el equipo, con su avance calculado. |
 | **Controles de seguridad** | Controles internos agrupados por dominio, con su estado. |
-| **Documentos** | Políticas publicadas como documentos, públicos o restringidos bajo solicitud. |
+| **Documentos** | Políticas aprobadas o publicadas, en su versión vigente. Cada documento empieza **Restringido**; cámbialo a **Público** con su selector de acceso. |
 | **Subprocesadores** | Terceros que tratan información en nombre de tu empresa. |
 
 ## Qué puedes hacer
 
 - Elegir la **dirección pública** (minúsculas, números y guiones) y **publicar**: cualquier persona con la dirección puede ver el Trust Center.
-- Configurar un **dominio personalizado** (p. ej. `trust.tuempresa.com`); la configuración DNS la hace tu equipo en su proveedor de dominio.
+- Configurar un **dominio personalizado** (ver más abajo).
 - Recibir en el email de contacto los avisos de nuevas **solicitudes** de documentos restringidos, y aprobarlas o rechazarlas.
-- Mantener las preguntas frecuentes.
+- Mantener las preguntas frecuentes y cambiar su orden (**Subir** / **Bajar**).
+
+## Qué ve un visitante
+
+Las secciones de contenido activas, las preguntas frecuentes, el contacto y el sitio web. Los documentos públicos se pueden **ver** y **descargar**; para los restringidos, el visitante pulsa **Solicitar acceso**.
+
+## Solicitudes de acceso
+
+1. El visitante indica nombre, **email corporativo**, empresa, motivo (opcional) y los documentos que quiere.
+2. Recibe un correo para **confirmar** la solicitud; el enlace vale **24 horas**. Solo al confirmar llega la solicitud al equipo. Para evitar abusos hay un límite de correos de confirmación por buzón al día y de solicitudes por IP.
+3. El equipo la **aprueba** eligiendo qué documentos concede y hasta cuándo (máximo un año), o la **rechaza**.
+4. Al aprobarse, el visitante recibe por correo un enlace personal a los documentos. Un acceso aprobado se puede **revocar** en cualquier momento.
+
+Estados de una solicitud: Pendiente, Aprobada, Rechazada y Vencida.
+
+## Dominio personalizado
+
+1. Escribe el dominio (p. ej. `trust.tuempresa.com`) en **Configuración**.
+2. En tu proveedor de DNS crea los registros **CNAME** y **TXT** que muestra la plataforma.
+3. Pulsa **Verificar dominio**. Los cambios de DNS pueden tardar hasta 48 horas.
+4. Pulsa **Configurar certificado** para activar HTTPS.
+
+Si cambias el dominio, tendrás que verificarlo de nuevo.

@@ -1,13 +1,20 @@
 // Genera las páginas MDX de la referencia de la API a partir de
 // openapi/divisioncero-api.json. Se ejecuta con `pnpm openapi:generate`.
-import { rmSync } from 'node:fs';
+import { readFileSync, rmSync } from 'node:fs';
 import { generateFiles } from 'fumadocs-openapi';
 import { openapi } from '../lib/openapi';
 
 const output = './content/ciberseguridad-empresarial/api';
 
 // Las carpetas por tag se regeneran completas; index.mdx y meta.json se mantienen.
-for (const tag of ['risks', 'incidents', 'controls', 'policies', 'assets', 'third-parties', 'projects', 'audit-findings']) {
+// Los tags salen del propio spec, así un recurso nuevo de la API no deja carpetas viejas.
+const spec = JSON.parse(readFileSync('./openapi/divisioncero-api.json', 'utf8')) as {
+  paths: Record<string, Record<string, { tags?: string[] }>>;
+};
+const tags = new Set(
+  Object.values(spec.paths).flatMap((operations) => Object.values(operations).flatMap((op) => op.tags ?? [])),
+);
+for (const tag of tags) {
   rmSync(`${output}/${tag}`, { recursive: true, force: true });
 }
 

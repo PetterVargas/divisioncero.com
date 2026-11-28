@@ -10,16 +10,16 @@ Ruta en la aplicación: `/dashboard/projects`. Iniciativas del equipo, incluidos
 | Pestaña | Contenido |
 | --- | --- |
 | **Panel** | Proyectos, épicas y actividades; presupuesto total; cumplimiento de actividades; proyectos por estado y tipo; avance de proyectos abiertos y carga por responsable. |
-| **Proyectos** | El listado de proyectos. |
+| **Proyectos** | Los proyectos en vista de **Tablero** (una columna por estado, en el orden y color de cada estado) o de **Lista**. |
 | **Épicas** | Grandes bloques de trabajo de cada proyecto; su avance se calcula con sus actividades. |
 | **Actividades** | Qué hay que hacer, quién es responsable y para cuándo. Cada actividad pertenece a una épica. |
 | **Relaciones** | Vínculos con riesgos, gaps, actividades de auditoría, incidentes y otros registros. |
 
-**Personalización:** Tipos, Estados (cada uno equivale a Sin iniciar, En ejecución, Detenido o Finalizado) y Criticidad.
+**Personalización:** Tipos, Estados (cada uno equivale a Sin iniciar, En ejecución, Detenido o Finalizado, y tiene un color) y Criticidad. El equipo empieza sin tipos ni estados de proyecto: créalos antes del primer proyecto. Un tipo o estado que usan proyectos no se puede eliminar.
 
 ## Qué puedes hacer
 
-- Crear proyectos con tipo, prioridad (Baja, Media, Alta, Crítica), responsable, fechas de inicio y fin, y **presupuesto** (USD).
-- Dividir el trabajo en épicas y actividades (Pendiente, En curso, Completada); el avance se calcula automáticamente.
+- Crear proyectos con tipo, estado, prioridad (Baja, Media, Alta, Crítica), responsable y fechas de inicio y fin (obligatorios; el fin no puede ser anterior al inicio), y **presupuesto** en USD (número entero).
+- Dividir el trabajo en épicas (su nombre no se repite dentro del proyecto) y actividades (Pendiente, En curso, Completada), cada una con épica, responsable y fecha límite; el avance se calcula automáticamente. El panel también señala los proyectos con riesgos relacionados y las épicas sin actividades.
 - Usar un proyecto como **plan de tratamiento** de riesgos, remediación de gaps o de actividades de auditoría.
 - Importar proyectos, épicas y actividades desde Excel.

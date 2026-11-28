@@ -9,7 +9,7 @@ Ruta en la aplicación: `/dashboard/frameworks`. Mide el cumplimiento del equipo
 
 | Pestaña | Contenido |
 | --- | --- |
-| **Panel** | Avance de cada framework adoptado y requisitos por estado. |
+| **Panel** | Indicadores (avance promedio de los frameworks base, brechas sin mapeo y controles de Kudo adoptados) y tres secciones: **Frameworks base**, **Adoptados** y **Disponibles**. Los disponibles muestran tu avance aunque no los hayas adoptado. |
 | **Requisitos** | El estado de cada requisito para tu equipo y la evidencia detrás: controles heredados de Kudo o mapeados a mano, y políticas. |
 | **Correlación** | Cada control con su estado, su efectividad, las políticas que lo gobiernan y cuántos requisitos cubre de cada framework. |
 | **Excepciones** | Requisitos que el equipo no cumple a propósito, por un tiempo. |
@@ -19,13 +19,30 @@ Ruta en la aplicación: `/dashboard/frameworks`. Mide el cumplimiento del equipo
 
 ## Qué puedes hacer
 
-- **Adoptar frameworks base**: elige los frameworks en los que trabaja el equipo (puedes tener varios), con fecha meta, alcance y responsable.
+- **Adoptar frameworks**: con **Adoptar como base** marcas los frameworks en los que trabaja el equipo (puedes tener varios), con fecha meta, alcance y responsable; con **Adoptar** lo sigues sin hacerlo base. **Dejar de adoptar** conserva tus mapeos y excepciones.
 - **Adoptar controles de la biblioteca**: el asistente propone los controles comunes de Kudo que necesitan tus frameworks, sin repetir los que comparten, y los crea en tus [Controles](/docs/ciberseguridad-empresarial/controles) como planificados. Al implementarlos avanzan todos los requisitos mapeados.
-- **Mapear evidencia**: asocia controles y políticas a cada requisito y marca si el requisito aplica al equipo (con justificación cuando no aplica).
-- **Crear frameworks propios** con código, nombre, versión, emisor y una jerarquía de requisitos (dominios, cláusulas, requisitos evaluables).
-- **Registrar excepciones de cumplimiento**: solo una excepción aprobada y vigente deja el requisito fuera del avance.
+- **Mapear evidencia**: asocia controles y políticas a cada requisito y marca si el requisito aplica al equipo (con justificación cuando no aplica). Los mapeos de Kudo se heredan; desmarcar uno lo excluye solo en ese requisito.
+- **Crear frameworks propios** con código, nombre, versión, emisor y una jerarquía de requisitos: cada uno es **Evaluable** o **Agrupación**, y la jerarquía no admite ciclos. **Pegar requisitos** agrega muchos a la vez, uno por línea: `código | título | código del padre`.
+- **Registrar excepciones de cumplimiento** (Pendiente, Aprobada o Rechazada): quien puede editar frameworks las solicita y quien los gestiona las aprueba. Solo una excepción aprobada y vigente deja el requisito fuera del avance.
 - Mostrar el avance en el [Trust Center](/docs/ciberseguridad-empresarial/trust-center).
 - Importar requisitos y mapeos desde Excel.
+
+## Cómo se calcula el avance
+
+Cada requisito evaluable toma uno de estos estados:
+
+| Estado | Significado |
+| --- | --- |
+| **Cubierto** | Toda su evidencia está completa: todos sus controles implementados (o una política vigente). |
+| **Parcial** | Tiene evidencia, pero no completa. |
+| **Sin cubrir** | Tiene evidencia mapeada, pero ninguna suma. |
+| **Sin mapeo** | No tiene controles ni políticas asociados. |
+| **Exceptuado** | Tiene una excepción aprobada y vigente. |
+| **No aplica** | Marcado como no aplicable al equipo. |
+
+- Un control vale **1** si está *Implementado*, **0,5** si es *Parcial* y **0** en otro caso; su efectividad no cuenta.
+- Una política cuenta solo si está **Aprobada** o **Publicada**.
+- El avance es el promedio de los requisitos evaluables; los **exceptuados** y los que **no aplican** quedan fuera del cálculo.
 
 <Callout>
 El avance solo cuenta los requisitos marcados como **Evaluables**; los dominios o cláusulas que solo agrupan no cuentan.

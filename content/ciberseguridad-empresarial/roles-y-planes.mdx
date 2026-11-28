@@ -5,19 +5,50 @@ description: "Los roles de un equipo en el CSaaS, sus permisos, y qué incluye e
 
 ## Roles
 
-Los roles y sus permisos son los mismos en todos los equipos. Puedes consultarlos en [Miembros → Roles](/docs/ciberseguridad-empresarial/miembros); el rol de cada persona se cambia en la pestaña **Miembros**.
+Los roles y sus permisos son los mismos en todos los equipos: no hay roles personalizados. Puedes consultarlos en [Miembros → Roles](/docs/ciberseguridad-empresarial/miembros); el rol de cada persona se cambia en la pestaña **Miembros**. Las invitaciones usan **Miembro** por defecto.
 
 | Rol | Qué puede hacer |
 | --- | --- |
 | **Propietario** | Control total del equipo, incluida la facturación. |
 | **Administrador** | Todo, excepto la facturación. |
-| **Líder de seguridad** | Gestiona todos los módulos, el registro de auditoría y la concientización. No gestiona el equipo. |
-| **Gestor de riesgos** | Gestiona riesgos y terceros; ve el resto de módulos. |
-| **Gestor de cumplimiento** | Gestiona controles, políticas, evaluaciones y auditorías; ve el resto de módulos. |
+| **Seguridad** | Gestiona todos los módulos, el registro de auditoría y la concientización. No gestiona el equipo. |
+| **Riesgos** | Gestiona riesgos y terceros; ve el resto de módulos. |
+| **Cumplimiento** | Gestiona controles, políticas, evaluaciones y auditorías; ve el resto de módulos. |
 | **Colaborador** | Trabajo del día a día: registra incidentes, presenta evaluaciones, edita políticas y terceros, invita miembros y cambia la configuración del equipo. |
 | **Miembro** | Rol por defecto: ve los módulos, reporta incidentes y realiza exámenes y certificaciones. |
 | **Auditor** | Gestiona las auditorías; ve el resto de módulos, incluido el registro de auditoría. |
 | **Lector** | Solo lectura. |
+
+### Permisos por módulo
+
+**V** = ver · **E** = crear, editar y relacionar · **G** = eliminar y configurar el módulo (catálogos, aprobaciones).
+
+| Módulo | Propietario | Administrador | Seguridad | Riesgos | Cumplimiento | Auditor | Colaborador | Miembro | Lector |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Riesgos | VEG | VEG | VEG | VEG | V | V | V | V | V |
+| Terceros | VEG | VEG | VEG | VEG | V | V | VE | V | V |
+| Continuidad | VEG | VEG | VEG | VEG | V | V | VE | V | V |
+| Controles | VEG | VEG | VEG | V | VEG | V | V | V | V |
+| Políticas | VEG | VEG | VEG | V | VEG | V | VE | V | V |
+| Evaluaciones | VEG | VEG | VEG | V | VEG | V | VE | V | V |
+| Frameworks | VEG | VEG | VEG | V | VEG | V | VE | V | V |
+| Data | VEG | VEG | VEG | V | VEG | V | VE | V | V |
+| Revisión de cuentas | VEG | VEG | VEG | V | VEG | V | VE | V | V |
+| Trust Center | VEG | VEG | VEG | V | VEG | V | VE | V | V |
+| Auditoría | VEG | VEG | VEG | V | VEG | VEG | VE | V | V |
+| Calendario | VEG | VEG | VEG | VEG | VEG | V | VE | V | V |
+| Incidentes | VEG | VEG | VEG | VE | VE | V | VE | VE | V |
+| Activos, Negocios, Programas, Proyectos | VEG | VEG | VEG | V | V | V | V | V | V |
+
+| Permiso del equipo | Roles que lo tienen |
+| --- | --- |
+| Facturación | Propietario |
+| Miembros, roles y SSO | Propietario, Administrador |
+| Invitar miembros y configuración del equipo | Propietario, Administrador, Colaborador |
+| Integraciones (API, webhooks, MCP), contactos de soporte y concientización (avance) | Propietario, Administrador, Seguridad |
+| Registro de auditoría | Propietario, Administrador, Seguridad, Auditor |
+
+Los roles tienen una jerarquía (de mayor a menor: Propietario, Administrador, Seguridad, Riesgos, Cumplimiento, Auditor, Colaborador, Miembro, Lector). Quien gestiona miembros solo puede cambiar o eliminar a roles **menos elevados** que el suyo, y quien invita solo puede asignar su propio nivel o uno inferior. Presentar exámenes, obtener certificaciones y aceptar políticas no requiere permiso: lo puede hacer cualquier miembro.
 
 <Callout>
 El equipo tiene un **propietario principal**. Puede transferir la propiedad a otro miembro desde la pestaña Miembros; al hacerlo deja de ser el propietario principal.
@@ -38,4 +69,4 @@ Un equipo tiene un solo plan a la vez: **CSaaS** (planes Starter y Pro, todos lo
 | API, MCP y registro de auditoría | — | ✓ |
 | Webhooks y SSO | — | ✓ |
 
-Si el plan vence, los webhooks dejan de enviar eventos y el SSO muestra la pantalla de plan; desde esas mismas páginas puedes apagarlos o eliminarlos.
+Si el plan vence, **tus datos se conservan**: los módulos quedan bloqueados para escritura y vuelven a estar disponibles al activar un plan. Los webhooks dejan de enviar eventos y el SSO muestra la pantalla de plan; desde esas mismas páginas puedes apagarlos o eliminarlos.

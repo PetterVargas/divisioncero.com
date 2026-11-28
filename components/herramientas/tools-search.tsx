@@ -7,6 +7,7 @@ import type { Tool } from '@/lib/herramientas/tools';
 import { ToolCard } from '@/components/herramientas/tool-card';
 import { toolIcons as icons } from '@/lib/herramientas/tool-icons';
 import { textos } from '@/lib/herramientas/textos';
+import { indexTools, searchTools } from '@/lib/herramientas/search';
 
 const MARQUEE_ROWS = 5;
 // Con pocas herramientas por fila, dos copias no alcanzan a cubrir el ancho
@@ -113,24 +114,11 @@ function ToolsMarquee({ tools }: { tools: Tool[] }) {
   );
 }
 
-function normalize(value: string) {
-  return value
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase();
-}
-
 export function ToolsSearch({ tools }: { tools: Tool[] }) {
   const [query, setQuery] = useState('');
   const t = textos.home;
-
-  const filtered = useMemo(() => {
-    const q = normalize(query.trim());
-    if (!q) return tools;
-    return tools.filter(
-      (tool) => normalize(tool.title).includes(q) || normalize(tool.description).includes(q),
-    );
-  }, [tools, query]);
+  const index = useMemo(() => indexTools(tools), [tools]);
+  const { tools: filtered, approximate } = useMemo(() => searchTools(index, query), [index, query]);
 
   const isSearching = query.trim().length > 0;
 
@@ -155,11 +143,18 @@ export function ToolsSearch({ tools }: { tools: Tool[] }) {
             {t.noResults.replace('{query}', query)}
           </p>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
-            {filtered.map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} />
-            ))}
-          </div>
+          <>
+            {approximate && (
+              <p className="mb-4 text-center text-sm text-muted-foreground">
+                {t.approximateResults.replace('{query}', query)}
+              </p>
+            )}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+              {filtered.map((tool) => (
+                <ToolCard key={tool.slug} tool={tool} />
+              ))}
+            </div>
+          </>
         ))}
     </div>
   );

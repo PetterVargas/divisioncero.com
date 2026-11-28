@@ -9,17 +9,17 @@ Ruta en la aplicación: `/dashboard/continuity`.
 
 | Pestaña | Contenido |
 | --- | --- |
-| **Panel** | Planes por estado, procesos críticos, pruebas realizadas y próximas revisiones. |
+| **Panel** | Planes por estado, procesos críticos sin plan, planes aprobados sin probar en el último año, pruebas realizadas y próximas revisiones. |
 | **Planes** | Planes de continuidad del negocio, recuperación ante desastres, crisis y respuesta a incidentes, con versión, responsable y aprobación. |
 | **BIA** | Análisis de impacto: qué tan crítico es cada proceso y en cuánto tiempo debe recuperarse. |
 | **Pruebas** | Pruebas de escritorio, recorridos, simulacros y pruebas parciales o completas, con resultado y lecciones aprendidas. |
 | **Relaciones** | Vínculos con procesos, activos, terceros, riesgos y otros registros. |
 
-**Personalización:** Etapas y Criticidad.
+**Personalización:** Estados de plan (sugeridos: Borrador, En revisión, Aprobado y Retirado), Tipos de plan (Continuidad del negocio (BCP), Recuperación ante desastres (DRP), Gestión de crisis, Respuesta a incidentes y Otro), Tipos de prueba (De escritorio, Recorrido, Simulacro, Prueba parcial y Prueba completa), Etapas (En elaboración, Aprobado, Probado y En revisión) y Criticidad.
 
 ## Qué puedes hacer
 
-- Documentar planes con tipo, versión, **objetivo y estrategia**, alcance, responsable, fecha de aprobación, próxima revisión y última prueba.
-- Hacer el **BIA** de cada proceso (de [Negocios](/docs/ciberseguridad-empresarial/negocios) o escrito a mano): criticidad, **RTO** (tiempo máximo para volver a operar), **RPO** (horas de datos que se pueden perder), **MTPD** (tiempo máximo tolerable de interrupción), impacto, dependencias y el plan que lo recupera.
-- Programar y registrar **pruebas** con fecha programada y de ejecución, líder, resultado, **tiempo de recuperación** (para compararlo con el RTO), hallazgos y lecciones aprendidas.
+- Documentar planes (código `PCN-001`…) con tipo, estado, versión, **objetivo y estrategia**, alcance, responsable, fecha de aprobación y próxima revisión. La **última prueba** se calcula con la prueba realizada más reciente, y el plan muestra los **procesos que recupera**. Eliminar un plan elimina sus pruebas y deja sus procesos sin plan.
+- Hacer el **BIA** (código `BIA-001`…) de cada proceso (de [Negocios](/docs/ciberseguridad-empresarial/negocios) o escrito a mano): criticidad, **RTO** (tiempo máximo para volver a operar), **RPO** (horas de datos que se pueden perder), **MTPD** (tiempo máximo tolerable de interrupción), impacto, dependencias, el plan que lo recupera y la fecha en que se revisó. Las horas admiten hasta dos decimales y el **RTO no puede ser mayor que el MTPD**.
+- Programar y registrar **pruebas** (código `PRU-001`…) de un plan, con tipo, fecha programada y de ejecución, líder, estado (Programada, Realizada o Cancelada), hallazgos y lecciones aprendidas. Cuando la prueba está **Realizada** se registran su resultado (Exitosa, Parcial o Fallida) y el **tiempo de recuperación** (obligatorio, para compararlo con el RTO).
 - Importar planes, BIA y pruebas desde Excel.

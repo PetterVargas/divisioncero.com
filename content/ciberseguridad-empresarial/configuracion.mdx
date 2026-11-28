@@ -1,9 +1,9 @@
 ---
 title: Configuración
-description: "Configuración del equipo: datos generales, MCP, API keys, webhooks, SSO, registro de auditoría, mantenimiento y acerca de."
+description: "Configuración del equipo: datos generales, MCP, API keys, webhooks, SSO, registro de auditoría, uso, mantenimiento y acerca de."
 ---
 
-Ruta en la aplicación: `/dashboard/settings`.
+Ruta en la aplicación: `/settings`.
 
 ## Pestañas
 
@@ -15,6 +15,7 @@ Ruta en la aplicación: `/dashboard/settings`.
 | **Webhooks** | Envía los cambios del equipo a tus sistemas en el momento. |
 | **SSO** | Inicio de sesión único con SAML. |
 | **Registros** | Registro de auditoría: quién creó, editó o eliminó cada registro y cuándo. |
+| **Uso** | Lo que el equipo consume de la plataforma: almacenamiento, registros y actividad. |
 | **Mantenimiento** | Recarga los datos del equipo guardados en el navegador (caché). |
 | **Acerca de** | Información de la aplicación. |
 
@@ -28,20 +29,68 @@ MCP, API y Registros requieren plan. Webhooks y SSO también, pero puedes apagar
 
 ## MCP
 
-Añade la URL del servidor MCP como conector en tu asistente de IA. Al conectarte inicias sesión y eliges el equipo que puede usar. El asistente actúa **como tú**: solo ve y cambia lo que permite tu rol. Desde esta pestaña ves los asistentes conectados y puedes desconectarlos, lo que revoca su acceso al instante.
+Conecta ChatGPT, Claude, Gemini u otro asistente de IA a los datos del equipo con el servidor MCP de DivisionCero:
+
+```txt title="URL del servidor MCP"
+https://app.divisioncero.com/api/mcp
+```
+
+| Asistente | Cómo conectarlo |
+| --- | --- |
+| **Claude** | Configuración → Conectores → Añadir conector personalizado. Pega la URL y pulsa Conectar. En Claude Code: `claude mcp add --transport http divisioncero <URL>`. |
+| **ChatGPT** | Configuración → Apps y conectores → Avanzado → activa el Modo desarrollador. Luego Crear, pega la URL y elige OAuth. |
+| **Gemini** | En Gemini CLI ejecuta `gemini mcp add --transport http divisioncero <URL>` y luego `/mcp auth divisioncero` para iniciar sesión. |
+| **Otros** | Cualquier cliente compatible con Streamable HTTP y OAuth: añade la URL como servidor remoto. |
+
+Al conectarte, DivisionCero te pide iniciar sesión y muestra la pantalla **Autorizar un asistente**, donde eliges el **equipo** con el que trabajará. Permítelo solo si reconoces el asistente: actúa **como tú**, con los permisos de tu rol en ese equipo, hasta que lo desconectes.
+
+**Qué puede hacer el asistente**
+
+| Herramienta | Qué hace |
+| --- | --- |
+| `whoami` | Indica el miembro con sesión iniciada y el equipo sobre el que actúa. |
+| `list_records` / `get_record` | Lee los registros de cualquier módulo (los mismos recursos de la [API](/docs/ciberseguridad-empresarial/api)), con búsqueda y paginación. |
+| `get_risk_catalogs` / `get_incident_catalogs` | Consulta las categorías, enfoques, fuentes de detección y estados del equipo. |
+| `create_risk` / `update_risk` | Crea y actualiza riesgos. |
+| `create_incident` / `update_incident` | Reporta y actualiza incidentes. |
+
+La sección **Conexiones** lista los asistentes conectados al equipo, el miembro que los conectó y desde cuándo. **Desconectar** revoca su acceso al instante; para volver a usarlo hay que iniciar sesión de nuevo.
 
 ## API
 
-- Crea **API keys** eligiendo sus permisos (solo puedes conceder los que tiene tu rol). La llave se muestra una sola vez.
+- Crea **API keys** con un nombre (dónde se usa, p. ej. *SIEM*), sus permisos (solo puedes conceder los que tiene tu rol) y su vencimiento: 30 días, 90 días, 1 año o sin vencimiento. La llave se muestra **una sola vez**: si la pierdes, revócala y crea otra.
+- El listado muestra de cada llave sus permisos, quién la creó, cuándo vence y su último uso.
 - Cada solicitud lleva la cabecera `Authorization: Bearer dcero_…`.
 - Las llaves pertenecen al **equipo**, no a ti: siguen funcionando si sales del equipo. Revocar una corta el acceso de inmediato.
 - Consulta todas las operaciones en la [referencia de la API](/docs/ciberseguridad-empresarial/api).
 
 ## Webhooks
 
-- Registra endpoints públicos con HTTPS; recibirán un `POST` cuando cambie un registro del equipo.
-- Los envíos siguen **Standard Webhooks** (cabeceras `webhook-id`, `webhook-timestamp` y `webhook-signature`); verifica la firma con el secreto del endpoint. Rotarlo invalida el anterior al instante.
-- Los fallidos se reintentan durante unas 28 horas; verás los últimos 50 envíos (se conservan 30 días).
+- Registra hasta **10 endpoints** públicos con HTTPS; reciben un `POST` cuando cambia un registro del equipo.
+- Elige **Todos los eventos** (cada cambio de cada módulo, incluidas las tablas que se añadan más adelante) o solo las tablas que te interesan, agrupadas por módulo.
+- Cada evento se llama `<tabla>.created`, `<tabla>.updated` o `<tabla>.deleted` (p. ej. `risks.updated`). **Enviar un evento de prueba** manda un `webhook.test`.
+- Los envíos siguen **Standard Webhooks** (cabeceras `webhook-id`, `webhook-timestamp` y `webhook-signature`); verifica la firma con el **secreto de firma** del endpoint con cualquier librería de Standard Webhooks. **Rotar secreto** invalida el anterior al instante.
+- Un envío es exitoso si tu endpoint responde con un `2xx` en menos de 15 segundos. Los fallidos se reintentan hasta 8 veces (el primero a los 5 segundos, el último a las 10 horas; unas 28 horas en total). Puedes **enviar de nuevo** cualquier envío.
+- Si los últimos 20 envíos de un endpoint fallan, se **desactiva** (*Desactivado: fallaba repetidamente*). Mientras está desactivado solo recibe pruebas; los eventos esperan hasta 3 días a que lo vuelvas a activar.
+- **Envíos recientes** muestra los últimos 50 envíos de todos los endpoints, con estado (Pendiente, Entregado, Fallido), intentos y próximo intento. Se conservan 30 días.
+
+```json title="Cuerpo de un evento"
+{
+  "type": "risks.updated",
+  "timestamp": "2026-11-25T14:03:12.481Z",
+  "data": {
+    "id": "…",
+    "object": "risks",
+    "account_id": "…",
+    "event_id": "…",
+    "actor_user_id": "…",
+    "actor_api_key_id": null,
+    "changed_fields": ["status"],
+    "record": { "…": "el registro después del cambio (o el eliminado)" },
+    "previous": { "…": "el registro antes del cambio, solo en updated" }
+  }
+}
+```
 
 ## SSO
 
@@ -55,4 +104,13 @@ Requiere plan Starter o Pro y el permiso de gestionar el SSO.
 
 ## Registros
 
-El registro de auditoría muestra quién creó, editó o eliminó cada registro del equipo y cuándo, con filtros por usuario, módulo y acción. Incluye los cambios hechos con API keys.
+El registro de auditoría muestra quién creó, editó o eliminó cada registro del equipo y cuándo, con filtros por usuario, módulo y acción. Incluye los cambios hechos con API keys (a nombre de la llave); los de un asistente conectado por MCP aparecen a nombre del miembro que lo conectó.
+
+## Uso
+
+Muestra lo que el equipo consume de la plataforma, medido en una fecha. Solo lo ven los roles que gestionan la configuración del equipo.
+
+- **Almacenamiento**: archivos e imágenes cargados (documentos de políticas y logo del equipo), por tipo y tamaño.
+- **Base de datos**: los registros del equipo por tabla, con su tamaño aproximado y proporción.
+- **Actividad (30 días)**: registros creados, actualizados y eliminados, cambios hechos por la API y entregas de webhooks.
+- **Miembros**: cuántos miembros tiene el equipo.

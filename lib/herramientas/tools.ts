@@ -21,6 +21,8 @@ export interface Tool {
   /** Herramienta desarrollada por DivisionCero alojada en otro sitio: no muestra la etiqueta "Externo". */
   firstParty?: boolean;
   categories: Category[];
+  /** Términos extra para el buscador (siglas, nombres en inglés, servicios equivalentes). No se muestran. */
+  keywords?: string[];
   iconName:
     | 'Radar'
     | 'BookOpen'
@@ -58,6 +60,16 @@ export interface Tool {
     | 'UserRoundSearch'
     | 'MessageCircleWarning'
     | 'BadgeAlert'
+    | 'MailSearch'
+    | 'MailCheck'
+    | 'ScanText'
+    | 'ShieldX'
+    | 'FileKey'
+    | 'SearchCheck'
+    | 'Calculator'
+    | 'ServerCog'
+    | 'Waypoints'
+    | 'Split'
     | 'Clock'
     | 'AtSign'
     | 'TimerReset'
@@ -158,6 +170,7 @@ export const tools: Tool[] = [
     description: 'Crea contraseñas seguras y aleatorias al instante.',
     href: '/herramientas/generador-contrasenas',
     categories: ['Contraseñas', 'Utilidades'],
+    keywords: ['password generator', 'contraseña segura', 'clave segura'],
     iconName: 'KeyRound',
   },
   {
@@ -174,7 +187,27 @@ export const tools: Tool[] = [
     description: 'Calcula el hash de cualquier texto o archivo.',
     href: '/herramientas/generador-hash',
     categories: ['Utilidades', 'Criptografía'],
+    keywords: ['md5', 'sha1', 'sha256', 'sha512', 'checksum'],
     iconName: 'Hash',
+  },
+  {
+    slug: 'analizador-encabezados-correo',
+    title: 'Analizador de Encabezados de Correo',
+    description:
+      'Analiza el encabezado de un correo: ruta de servidores, IP de origen, SPF, DKIM y DMARC, y señales de suplantación, con reporte PDF.',
+    href: '/herramientas/analizador-encabezados-correo',
+    categories: ['Correo y Phishing', 'Rastreo'],
+    keywords: ['header', 'email header', 'received', 'spf', 'dkim', 'dmarc', 'rastrear correo', 'origen correo', 'phishing', 'mxtoolbox', 'eml'],
+    iconName: 'MailSearch',
+  },
+  {
+    slug: 'seguridad-correo-dominio',
+    title: 'Seguridad del Correo de un Dominio',
+    description: 'Revisa SPF, DKIM, DMARC, MTA-STS, TLS-RPT, BIMI y DNSSEC de un dominio, con nota y recomendaciones.',
+    href: '/herramientas/seguridad-correo-dominio',
+    categories: ['Correo y Phishing', 'Utilidades'],
+    keywords: ['spf', 'dkim', 'dmarc', 'mta-sts', 'tls-rpt', 'bimi', 'dnssec', 'mx', 'mxtoolbox', 'spoofing', 'email security'],
+    iconName: 'MailCheck',
   },
   {
     slug: 'validador-spf',
@@ -182,6 +215,7 @@ export const tools: Tool[] = [
     description: 'Verifica y valida los registros SPF de tu dominio.',
     href: '/herramientas/validador-spf',
     categories: ['Correo y Phishing', 'Utilidades'],
+    keywords: ['spf', 'sender policy framework', 'dns', 'txt'],
     iconName: 'Mail',
   },
   {
@@ -191,6 +225,15 @@ export const tools: Tool[] = [
     href: '/herramientas/codificador-base64',
     categories: ['Utilidades', 'Criptografía'],
     iconName: 'Binary',
+  },
+  {
+    slug: 'decodificador-jwt',
+    title: 'Decodificador JWT',
+    description: 'Decodifica un JSON Web Token, revisa sus claims y fechas, detecta fallos de seguridad y verifica la firma.',
+    href: '/herramientas/decodificador-jwt',
+    categories: ['Utilidades', 'Criptografía'],
+    keywords: ['jwt', 'json web token', 'jwt.io', 'bearer', 'oauth', 'openid', 'oidc', 'token', 'claims', 'firma'],
+    iconName: 'FileKey',
   },
   {
     slug: 'codificador-url',
@@ -222,6 +265,7 @@ export const tools: Tool[] = [
     description: 'Genera códigos 2FA (TOTP) a partir de una clave secreta, con QR para apps autenticadoras.',
     href: '/herramientas/totp',
     categories: ['Contraseñas', 'Criptografía'],
+    keywords: ['2fa', 'mfa', 'autenticador', 'google authenticator', 'otp', 'doble factor'],
     iconName: 'TimerReset',
   },
   {
@@ -254,7 +298,27 @@ export const tools: Tool[] = [
     description: 'Calcula cuánto tardaría un atacante en descifrar tu contraseña.',
     href: '/herramientas/analizador-contrasenas',
     categories: ['Contraseñas'],
+    keywords: ['password strength', 'fortaleza', 'fuerza bruta', 'cuanto tarda'],
     iconName: 'Gauge',
+  },
+  {
+    slug: 'contrasena-filtrada',
+    title: '¿Mi Contraseña Está Filtrada?',
+    description: 'Comprueba si una contraseña aparece en filtraciones de datos sin enviarla, con k-anonimato.',
+    href: '/herramientas/contrasena-filtrada',
+    categories: ['Contraseñas', 'Monitoreo y Amenazas'],
+    keywords: ['have i been pwned', 'hibp', 'pwned', 'pwned passwords', 'filtracion', 'brecha', 'leak', 'password', 'k-anonimato'],
+    iconName: 'ShieldX',
+  },
+  {
+    slug: 'analizador-url',
+    title: 'Analizador de URL Sospechosa',
+    description:
+      'Analiza un enlace sin abrirlo: dominio real, homógrafos, trucos con @, acortadores, redirecciones escondidas y antigüedad del dominio.',
+    href: '/herramientas/analizador-url',
+    categories: ['Correo y Phishing', 'Navegación Segura'],
+    keywords: ['link', 'enlace', 'url', 'phishing', 'homografo', 'punycode', 'acortador', 'bit.ly', 'redireccion', 'urlscan', 'virustotal', 'sms', 'whatsapp'],
+    iconName: 'SearchCheck',
   },
   {
     slug: 'deteccion-phishing',
@@ -282,6 +346,16 @@ export const tools: Tool[] = [
     iconName: 'Inbox',
   },
   {
+    slug: 'encabezados-seguridad-http',
+    title: 'Encabezados de Seguridad HTTP',
+    description:
+      'Revisa HSTS, CSP, X-Frame-Options, cookies y otros encabezados de seguridad de un sitio web, con nota de A+ a F.',
+    href: '/herramientas/encabezados-seguridad-http',
+    categories: ['Navegación Segura', 'Utilidades'],
+    keywords: ['security headers', 'headers', 'hsts', 'csp', 'content security policy', 'x-frame-options', 'clickjacking', 'cookies', 'securityheaders', 'owasp'],
+    iconName: 'ServerCog',
+  },
+  {
     slug: 'verificar-sitio-seguro',
     title: '¿Es Seguro Este Sitio?',
     description: 'Animación paso a paso de las señales que confirman un sitio seguro.',
@@ -304,6 +378,7 @@ export const tools: Tool[] = [
       'Consulta tu IP pública, ubicación aproximada, user agent y los encabezados HTTP que recibe un servidor, también desde la terminal.',
     href: '/herramientas/cual-es-mi-ip',
     categories: ['Utilidades', 'Rastreo'],
+    keywords: ['my ip', 'what is my ip', 'ip publica', 'user agent', 'headers http'],
     iconName: 'Globe',
   },
   {
@@ -313,6 +388,7 @@ export const tools: Tool[] = [
       'Consulta el titular, rango y ASN de una IP, o el registrador, fechas y DNS de un dominio, y exporta un PDF.',
     href: '/herramientas/whois-ip-y-dominio',
     categories: ['Utilidades', 'Rastreo'],
+    keywords: ['whois', 'rdap', 'asn', 'registrador', 'propietario dominio'],
     iconName: 'Network',
   },
   {
@@ -375,6 +451,7 @@ export const tools: Tool[] = [
       'Cómo funciona el cifrado PGP paso a paso: claves públicas y privadas, cifrado híbrido y firma digital.',
     href: '/herramientas/cifrado-pgp',
     categories: ['Criptografía', 'Aprendizaje y Concientización'],
+    keywords: ['pgp', 'gpg', 'gnupg', 'encriptar', 'cifrar correo'],
     iconName: 'Lock',
   },
   {
@@ -420,6 +497,7 @@ export const tools: Tool[] = [
       'Calcula el MD5, SHA-1, SHA-256 y SHA-512 de un archivo (PDF, ZIP, RAR, imágenes u ofimática) sin subirlo a ningún servidor.',
     href: '/herramientas/generador-y-validador-hash-archivo',
     categories: ['Utilidades', 'Criptografía'],
+    keywords: ['md5', 'sha256', 'checksum', 'integridad', 'verificar descarga'],
     iconName: 'FileDigit',
   },
   {
@@ -429,6 +507,7 @@ export const tools: Tool[] = [
       'Descubre los metadatos ocultos de una imagen o documento ofimático (autor, fechas, GPS) y descarga un reporte en PDF.',
     href: '/herramientas/analizador-metadatos',
     categories: ['Utilidades', 'Rastreo'],
+    keywords: ['exif', 'gps', 'metadata', 'foto', 'pdf', 'word'],
     iconName: 'FileSearch',
   },
   {
@@ -439,6 +518,46 @@ export const tools: Tool[] = [
     href: '/herramientas/visor-hexadecimal',
     categories: ['Utilidades'],
     iconName: 'FileCode2',
+  },
+  {
+    slug: 'extractor-iocs',
+    title: 'Extractor de IOCs',
+    description:
+      'Extrae URLs, dominios, IPs, correos, hashes, CVE y técnicas MITRE ATT&CK de cualquier texto, con defang y exportación a CSV o JSON.',
+    href: '/herramientas/extractor-iocs',
+    categories: ['Monitoreo y Amenazas', 'Rastreo'],
+    keywords: ['ioc', 'indicadores de compromiso', 'threat intelligence', 'inteligencia de amenazas', 'defang', 'refang', 'cve', 'mitre', 'att&ck', 'virustotal', 'hashes', 'urls'],
+    iconName: 'ScanText',
+  },
+  {
+    slug: 'subdominios-certificados',
+    title: 'Subdominios por Certificados (CT)',
+    description:
+      'Descubre los subdominios de un dominio en los registros públicos de Certificate Transparency y comprueba cuáles siguen activos.',
+    href: '/herramientas/subdominios-certificados',
+    categories: ['Rastreo', 'Monitoreo y Amenazas'],
+    keywords: ['subdominios', 'subdomain', 'crt.sh', 'certificate transparency', 'certificados', 'tls', 'ssl', 'osint', 'reconocimiento', 'superficie de ataque', 'enumeracion'],
+    iconName: 'Waypoints',
+  },
+  {
+    slug: 'calculadora-cvss',
+    title: 'Calculadora CVSS 4.0 y 3.1',
+    description:
+      'Calcula la gravedad de una vulnerabilidad con CVSS 4.0 o 3.1, con cada métrica explicada en español y reporte PDF.',
+    href: '/herramientas/calculadora-cvss',
+    categories: ['Monitoreo y Amenazas', 'Cumplimiento y Gestión'],
+    keywords: ['cvss', 'cvss 4', 'cvss 3.1', 'vulnerabilidad', 'cve', 'severidad', 'gravedad', 'nvd', 'first', 'puntaje', 'score', 'riesgo'],
+    iconName: 'Calculator',
+  },
+  {
+    slug: 'calculadora-subredes',
+    title: 'Calculadora de Subredes CIDR',
+    description:
+      'Calcula redes IPv4 e IPv6, máscara, broadcast y hosts; divide en subredes y convierte rangos a bloques CIDR.',
+    href: '/herramientas/calculadora-subredes',
+    categories: ['Utilidades'],
+    keywords: ['cidr', 'subred', 'subnet', 'mascara', 'netmask', 'ipv4', 'ipv6', 'broadcast', 'rango ip', 'calculadora ip', 'firewall'],
+    iconName: 'Split',
   },
   {
     slug: 'endoflife-date',

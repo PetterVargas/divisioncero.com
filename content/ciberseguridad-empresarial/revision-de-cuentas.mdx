@@ -9,19 +9,19 @@ Ruta en la aplicación: `/dashboard/access-reviews`. Revisa periódicamente qui�
 
 | Pestaña | Contenido |
 | --- | --- |
-| **Panel** | Avance de las campañas, decisiones tomadas y cambios por aplicar. |
+| **Panel** | Avance de las campañas, cuentas pendientes de decisión, campañas por vencer y vencidas, y cambios por aplicar. |
 | **Campañas** | Cada campaña revisa las cuentas y accesos de un sistema en un periodo: quién revisa, para cuándo y cómo va. |
 | **Cuentas** | Las cuentas de cada campaña con la decisión tomada. |
 | **Relaciones** | Vínculos con activos, controles, riesgos y otros registros. |
 
-**Personalización:** Etapas y Criticidad.
+**Personalización:** Estados de campaña (sugeridos: Planeada, En curso, Completada y Cancelada; las Planeadas y En curso cuentan como abiertas), Decisiones (Pendiente, Mantener, Modificar y Revocar), Etapas (En planificación, En curso y Cerrada) y Criticidad.
 
 ## Qué puedes hacer
 
-- Crear una campaña (p. ej. *Revisión trimestral del ERP, T4 2026*) sobre un **activo** del inventario o un sistema externo, con revisor, inicio y fecha límite.
+- Crear una campaña (p. ej. *Revisión trimestral del ERP, T4 2026*) sobre un **activo** del inventario o un **sistema** externo, con revisor, inicio y fecha límite (no anterior al inicio).
 - **Importar las cuentas** desde un CSV o Excel exportado del sistema revisado.
-- Decidir sobre cada cuenta: **mantener**, **modificar** o **revocar**, con comentario y quién decidió.
-- Marcar el **cambio aplicado** cuando la modificación o revocación ya se hizo en el sistema.
+- Decidir sobre cada cuenta: **mantener**, **modificar** o **revocar**, con comentario. Quién decidió y cuándo se registran automáticamente; volver a *Pendiente* los borra.
+- Marcar el **cambio aplicado** cuando la modificación o revocación ya se hizo en el sistema (solo para decisiones Modificar o Revocar).
 - Cerrar la campaña con su conclusión y fecha de finalización.
 
 ## Campos de una cuenta

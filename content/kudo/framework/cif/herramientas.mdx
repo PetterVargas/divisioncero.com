@@ -5,7 +5,7 @@ description: "Herramientas gratuitas de DivisionCero para el dominio CIF de Kudo
 
 {/* Generado por scripts/kudo/generate-herramientas.ts a partir de lib/herramientas/tools.ts. No editar a mano. */}
 
-import { AtSign as IconAtSign, BadgeAlert as IconBadgeAlert, Binary as IconBinary, BookOpen as IconBookOpen, Bug as IconBug, Building2 as IconBuilding2, Calendar as IconCalendar, ClipboardCheck as IconClipboardCheck, Clock as IconClock, Code2 as IconCode2, FileCode2 as IconFileCode2, FileDigit as IconFileDigit, FileSearch as IconFileSearch, Fingerprint as IconFingerprint, Fish as IconFish, Gauge as IconGauge, Globe as IconGlobe, Grid3x3 as IconGrid3x3, Hash as IconHash, IdCard as IconIdCard, Inbox as IconInbox, KeyRound as IconKeyRound, Landmark as IconLandmark, Link2 as IconLink2, Lock as IconLock, Mail as IconMail, Map as IconMap, MessageCircleQuestion as IconMessageCircleQuestion, MessageCircleWarning as IconMessageCircleWarning, MonitorCheck as IconMonitorCheck, Network as IconNetwork, QrCode as IconQrCode, Radar as IconRadar, Scale as IconScale, ScanSearch as IconScanSearch, ShieldAlert as IconShieldAlert, ShieldCheck as IconShieldCheck, Timer as IconTimer, TimerReset as IconTimerReset, UserRoundSearch as IconUserRoundSearch, Users as IconUsers } from 'lucide-react';
+import { AtSign as IconAtSign, BadgeAlert as IconBadgeAlert, Binary as IconBinary, BookOpen as IconBookOpen, Bug as IconBug, Building2 as IconBuilding2, Calculator as IconCalculator, Calendar as IconCalendar, ClipboardCheck as IconClipboardCheck, Clock as IconClock, Code2 as IconCode2, FileCode2 as IconFileCode2, FileDigit as IconFileDigit, FileKey as IconFileKey, FileSearch as IconFileSearch, Fingerprint as IconFingerprint, Fish as IconFish, Gauge as IconGauge, Globe as IconGlobe, Grid3x3 as IconGrid3x3, Hash as IconHash, IdCard as IconIdCard, Inbox as IconInbox, KeyRound as IconKeyRound, Landmark as IconLandmark, Link2 as IconLink2, Lock as IconLock, Mail as IconMail, MailCheck as IconMailCheck, MailSearch as IconMailSearch, Map as IconMap, MessageCircleQuestion as IconMessageCircleQuestion, MessageCircleWarning as IconMessageCircleWarning, MonitorCheck as IconMonitorCheck, Network as IconNetwork, QrCode as IconQrCode, Radar as IconRadar, Scale as IconScale, ScanSearch as IconScanSearch, ScanText as IconScanText, SearchCheck as IconSearchCheck, ServerCog as IconServerCog, ShieldAlert as IconShieldAlert, ShieldCheck as IconShieldCheck, ShieldX as IconShieldX, Split as IconSplit, Timer as IconTimer, TimerReset as IconTimerReset, UserRoundSearch as IconUserRoundSearch, Users as IconUsers, Waypoints as IconWaypoints } from 'lucide-react';
 
 <Callout>
   Todas las herramientas disponibles en [DivisionCero](/herramientas), con las más útiles para nube, inventario de activos, redes, cifrado y gestión de claves primero. Las marcadas como *externa* son de terceros.
@@ -31,6 +31,30 @@ import { AtSign as IconAtSign, BadgeAlert as IconBadgeAlert, Binary as IconBinar
     icon={<IconMail />}
     title="Validador SPF"
     description="Verifica y valida los registros SPF de tu dominio."
+  />
+  <Card
+    href="/herramientas/seguridad-correo-dominio"
+    icon={<IconMailCheck />}
+    title="Seguridad del Correo de un Dominio"
+    description="Revisa SPF, DKIM, DMARC, MTA-STS, TLS-RPT, BIMI y DNSSEC de un dominio, con nota y recomendaciones."
+  />
+  <Card
+    href="/herramientas/calculadora-subredes"
+    icon={<IconSplit />}
+    title="Calculadora de Subredes CIDR"
+    description="Calcula redes IPv4 e IPv6, máscara, broadcast y hosts; divide en subredes y convierte rangos a bloques CIDR."
+  />
+  <Card
+    href="/herramientas/subdominios-certificados"
+    icon={<IconWaypoints />}
+    title="Subdominios por Certificados (CT)"
+    description="Descubre los subdominios de un dominio en los registros públicos de Certificate Transparency y comprueba cuáles siguen activos."
+  />
+  <Card
+    href="/herramientas/encabezados-seguridad-http"
+    icon={<IconServerCog />}
+    title="Encabezados de Seguridad HTTP"
+    description="Revisa HSTS, CSP, X-Frame-Options, cookies y otros encabezados de seguridad de un sitio web, con nota de A+ a F."
   />
   <Card
     href="https://mxtoolbox.com/"
@@ -105,6 +129,12 @@ import { AtSign as IconAtSign, BadgeAlert as IconBadgeAlert, Binary as IconBinar
     title="Analizador de Contraseñas"
     description="Calcula cuánto tardaría un atacante en descifrar tu contraseña."
   />
+  <Card
+    href="/herramientas/contrasena-filtrada"
+    icon={<IconShieldX />}
+    title="¿Mi Contraseña Está Filtrada?"
+    description="Comprueba si una contraseña aparece en filtraciones de datos sin enviarla, con k-anonimato."
+  />
 </Cards>
 
 ### Utilidades
@@ -121,6 +151,12 @@ import { AtSign as IconAtSign, BadgeAlert as IconBadgeAlert, Binary as IconBinar
     icon={<IconBinary />}
     title="Codif/Decod Base64"
     description="Codifica y decodifica texto en Base64."
+  />
+  <Card
+    href="/herramientas/decodificador-jwt"
+    icon={<IconFileKey />}
+    title="Decodificador JWT"
+    description="Decodifica un JSON Web Token, revisa sus claims y fechas, detecta fallos de seguridad y verifica la firma."
   />
   <Card
     href="/herramientas/codificador-url"
@@ -181,6 +217,18 @@ import { AtSign as IconAtSign, BadgeAlert as IconBadgeAlert, Binary as IconBinar
 ### Correo y Phishing
 
 <Cards>
+  <Card
+    href="/herramientas/analizador-encabezados-correo"
+    icon={<IconMailSearch />}
+    title="Analizador de Encabezados de Correo"
+    description="Analiza el encabezado de un correo: ruta de servidores, IP de origen, SPF, DKIM y DMARC, y señales de suplantación, con reporte PDF."
+  />
+  <Card
+    href="/herramientas/analizador-url"
+    icon={<IconSearchCheck />}
+    title="Analizador de URL Sospechosa"
+    description="Analiza un enlace sin abrirlo: dominio real, homógrafos, trucos con @, acortadores, redirecciones escondidas y antigüedad del dominio."
+  />
   <Card
     href="/herramientas/deteccion-phishing"
     icon={<IconFish />}
@@ -250,6 +298,18 @@ import { AtSign as IconAtSign, BadgeAlert as IconBadgeAlert, Binary as IconBinar
     icon={<IconMap />}
     title="CyberMap"
     description="Visualiza el panorama de amenazas y ciberataques en tiempo real."
+  />
+  <Card
+    href="/herramientas/extractor-iocs"
+    icon={<IconScanText />}
+    title="Extractor de IOCs"
+    description="Extrae URLs, dominios, IPs, correos, hashes, CVE y técnicas MITRE ATT&CK de cualquier texto, con defang y exportación a CSV o JSON."
+  />
+  <Card
+    href="/herramientas/calculadora-cvss"
+    icon={<IconCalculator />}
+    title="Calculadora CVSS 4.0 y 3.1"
+    description="Calcula la gravedad de una vulnerabilidad con CVSS 4.0 o 3.1, con cada métrica explicada en español y reporte PDF."
   />
   <Card
     href="https://haveibeenpwned.com/"

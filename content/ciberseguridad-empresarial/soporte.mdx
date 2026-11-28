@@ -9,7 +9,7 @@ Ruta en la aplicación: `/dashboard/support-contacts`. Quién da soporte al equi
 
 | Pestaña | Contenido |
 | --- | --- |
-| **Panel** | Contactos por criticidad y contratos que terminan en los próximos días o vencieron hace poco. |
+| **Panel** | Contactos por criticidad, contratos vigentes y su valor total, contactos sin forma de contacto, y contratos que terminan en los próximos 60 días o vencieron hace menos de 30. |
 | **Contactos** | El directorio de contactos de soporte. |
 | **Relaciones** | Vínculos con activos, terceros y otros registros. |
 
@@ -17,6 +17,7 @@ Ruta en la aplicación: `/dashboard/support-contacts`. Quién da soporte al equi
 
 ## Qué puedes hacer
 
-- Registrar contactos con nombres, descripción, correo, página web y celular.
-- Registrar el **contrato del servicio**: valor y vigencia (fecha de inicio y fin) para recibir alertas de vencimiento en el panel.
+- Registrar contactos con nombres, descripción, criticidad, correo, página web (http o https) y celular (dígitos, espacios y `+ ( ) - .`).
+- Registrar el **contrato del servicio**: valor (hasta dos decimales) y vigencia (la fecha de fin no puede ser anterior a la de inicio) para recibir alertas de vencimiento en el panel.
+- Solo Propietario, Administrador y Seguridad gestionan los contactos de soporte.
 - Importar criticidades y contactos desde Excel.

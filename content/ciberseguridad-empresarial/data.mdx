@@ -9,17 +9,17 @@ Ruta en la aplicación: `/dashboard/data`. Apoya el cumplimiento de protección 
 
 | Pestaña | Contenido |
 | --- | --- |
-| **Panel** | Datos por clasificación, datos personales y sensibles, transferencias internacionales. |
+| **Panel** | Datos por clasificación, datos personales y sensibles, sin clasificar, transferencias internacionales, flujos sin cifrar y flujos por dirección. |
 | **Inventario** | La información que maneja el equipo: clasificación, responsable, dónde se almacena, de quién son los datos y si son personales. |
 | **Flujos** | Cómo se mueven los datos entre sistemas, áreas y terceros. |
 | **Relaciones** | Vínculos con activos, terceros, riesgos y otros registros. |
 
-**Personalización:** Clasificaciones (Pública, Interna, Confidencial, Restringida…) y Criticidad.
+**Personalización:** Clasificaciones (Pública, Interna, Confidencial, Restringida…), Direcciones (Interno, Entrante, Saliente), Frecuencias (Tiempo real, Diaria, Semanal, Mensual, Bajo demanda) y Criticidad.
 
 ## Qué puedes hacer
 
-- Inventariar conjuntos de datos (p. ej. *Base de datos de clientes*, *Nóminas*) indicando el **activo donde se almacena** u otra ubicación.
-- Marcar si son **datos personales** o **sensibles** (salud, biometría, origen, creencias, orientación sexual o datos de menores).
+- Inventariar conjuntos de datos (p. ej. *Base de datos de clientes*, *Nóminas*) con criticidad y estado (Activo o Retirado), indicando el **activo donde se almacena** u **otra ubicación**.
+- Marcar si son **datos personales** y, entre ellos, si son **sensibles** (salud, biometría, origen, creencias, orientación sexual o datos de menores); solo un dato personal puede ser sensible.
 - Registrar **titulares**, **base legal** (consentimiento, contrato, obligación legal…) y **retención**.
-- Documentar flujos con origen, destino, dirección, tercero, medio de transferencia (API, SFTP, correo…), frecuencia, **cifrado en tránsito** y **transferencia internacional** con país de destino.
+- Documentar flujos con origen y destino (obligatorios), el **dato del inventario** que transporta, dirección, tercero, medio de transferencia (API, SFTP, correo…), frecuencia, **cifrado en tránsito**, estado y **transferencia internacional** (con país de destino obligatorio).
 - Importar inventario y flujos desde Excel.

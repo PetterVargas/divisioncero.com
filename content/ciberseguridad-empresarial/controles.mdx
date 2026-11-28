@@ -9,17 +9,19 @@ Ruta en la aplicación: `/dashboard/controls`. Los controles de la organización
 
 | Pestaña | Contenido |
 | --- | --- |
-| **Panel** | Controles por estado de implementación, tipo y dominio; efectividad promedio y gaps abiertos. |
+| **Panel** | Indicadores (controles, implementados, efectividad promedio y gaps abiertos) y los gráficos *Controles por naturaleza* y *Gaps por control*. La efectividad promedio no cuenta los controles en 0 %, que se consideran sin probar. |
 | **Controles** | El catálogo de controles del equipo. |
 | **Gaps** | Deficiencias detectadas: lo que falta entre el control diseñado y el operado. Cada gap pertenece a un control. |
 
-**Personalización:** Dominios (por ejemplo los temas de ISO/IEC 27002:2022 o los propios) y Criticidad.
+**Personalización:** Dominios (por ejemplo los temas de ISO/IEC 27002:2022 o los propios) y Criticidad. Un dominio que usan controles no se puede eliminar.
 
 ## Qué puedes hacer
 
-- Crear controles y asignarlos a un dominio y un responsable.
+- Crear controles y asignarlos a un dominio y un responsable. El código (`CTL-001`…) se asigna automáticamente.
 - Registrar su **efectividad** (%) y las **referencias de marcos** (p. ej. `ISO 27001 A.5.15, NIST CSF PR.AA-01`).
-- Registrar **gaps** con origen, plan de acción, fecha compromiso y estado, y darles seguimiento.
+- Registrar **gaps** (código `GAP-001`…) con origen, criticidad, responsable (obligatorio), fecha compromiso y estado, y darles seguimiento. Un gap también puede originarse en un [programa](/docs/ciberseguridad-empresarial/programas) o en sus alcances, objetivos o almacenamientos.
+- Definir la **remediación** de cada gap: un proyecto, una actividad de un proyecto, un enlace a otra herramienta o una descripción.
+- Eliminar un control elimina también sus gaps.
 - Relacionar controles con riesgos (los controles reducen el riesgo residual), políticas y requisitos de frameworks.
 - Adoptar controles de la biblioteca de Kudo desde [Frameworks](/docs/ciberseguridad-empresarial/frameworks).
 - Importar dominios, controles y gaps desde un único Excel.

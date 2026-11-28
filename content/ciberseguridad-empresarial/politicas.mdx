@@ -9,10 +9,10 @@ Ruta en la aplicación: `/dashboard/policies`. Las políticas y demás documento
 
 | Pestaña | Contenido |
 | --- | --- |
-| **Panel** | Políticas por estado y tipo, próximas revisiones y excepciones vigentes. |
+| **Panel** | Políticas publicadas, revisiones vencidas, revisiones próximas y políticas sin responsable. |
 | **Políticas** | El listado de documentos. |
-| **Requerimiento** | Solicitudes de creación o cambio de documentos. |
-| **Revisión** | Planifica y registra las revisiones. La última revisión realizada con versión define la versión vigente del documento. |
+| **Requerimiento** | Solicitudes de creación o cambio de documentos (código `SOL-001`…), con estado Abierto, En curso, Atendido o Rechazado. Desde una solicitud puedes **iniciar la revisión** del documento. |
+| **Revisión** | Planifica y registra las revisiones (Planificada, Atrasada o Realizada). La última revisión realizada con versión define la versión vigente del documento. |
 | **Excepciones** | Desviaciones documentadas y temporales de una política. |
 | **Relaciones** | Actividades de auditoría, brechas de controles y riesgos relacionados con tus políticas. |
 
@@ -21,8 +21,8 @@ Ruta en la aplicación: `/dashboard/policies`. Las políticas y demás documento
 ## Qué puedes hacer
 
 - Crear documentos con contenido escrito en la plataforma, un **archivo adjunto** (PDF, Word, Excel, PowerPoint, texto o imagen de hasta 20 MB) o una **URL** (SharePoint, Google Drive…).
-- Planificar revisiones con fecha planificada, revisores (usuarios o grupos) y registrar la fecha real y la **versión resultante**.
-- Registrar **excepciones** con qué no cumple, justificación, riesgo aceptado, medidas o control compensatorio, solicitante, aprobador y vigencia. Al vencer, la excepción deja de cubrir la desviación; quien aprueba no puede ser quien la solicitó.
+- Planificar revisiones con fecha planificada y al menos un revisor (usuarios o grupos), y registrar la fecha real y la **versión resultante**. Con **Partir del contenido actual** la revisión empieza desde el contenido vigente.
+- Registrar **excepciones** con qué no cumple, justificación, riesgo aceptado, medidas o control compensatorio, solicitante, aprobador y vigencia. Su estado es Solicitada, Aprobada, Rechazada o Cerrada. Al vencer, la excepción deja de cubrir la desviación; quien aprueba no puede ser quien la solicitó y, si al aprobar no eliges aprobador, se registra a quien aprueba. Solo quien gestiona políticas puede aprobar.
 - Vincular políticas con controles, proyectos, unidades de negocio y requisitos de frameworks.
 - Publicar documentos en el [Trust Center](/docs/ciberseguridad-empresarial/trust-center).
 - Importar políticas, tipos de documento y revisiones desde Excel.
@@ -31,10 +31,18 @@ Ruta en la aplicación: `/dashboard/policies`. Las políticas y demás documento
 
 | Campo | Descripción |
 | --- | --- |
-| Código / Nombre | Identificación del documento. |
+| Código / Nombre | Identificación del documento. El código (`POL-001`…) se asigna automáticamente y el nombre no se puede repetir en el equipo. |
 | Tipo de documento | Del catálogo del equipo. |
-| Responsable | Miembro a cargo. |
+| Responsable | Un usuario o un grupo a cargo. |
 | Estado | Del catálogo de estados; cada uno equivale a una etapa del ciclo de vida. |
 | Versión | La versión vigente, definida por la última revisión. |
-| Fecha de publicación / Siguiente revisión | Control del ciclo de revisión. |
+| Fecha de publicación / Siguiente revisión | Control del ciclo de revisión. La siguiente revisión no puede ser anterior a la publicación. |
 | Contenido, Archivo adjunto o URL | Dónde está el documento. |
+
+## Estados y ciclo de vida
+
+Los estados sugeridos son **Borrador**, **En revisión**, **Aprobada**, **Publicada** y **Retirada**. Si creas estados propios, cada uno **equivale a** una de esas etapas, y la etapa decide cómo se comporta el documento:
+
+- **Aprobada** y **Publicada** cuentan como vigentes: solo ellas suman como evidencia en [Frameworks](/docs/ciberseguridad-empresarial/frameworks) y pueden mostrarse en el [Trust Center](/docs/ciberseguridad-empresarial/trust-center).
+- **Retirada** deja de exigir revisiones.
+- Cambiar la etapa de un estado mueve todas las políticas que lo usan.

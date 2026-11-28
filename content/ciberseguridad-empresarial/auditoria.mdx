@@ -9,18 +9,19 @@ Ruta en la aplicación: `/dashboard/audits`.
 
 | Pestaña | Contenido |
 | --- | --- |
-| **Panel** | Auditorías por estado y tipo, actividades abiertas y vencidas. |
+| **Panel** | Actividades vencidas, actividades sin auditoría y actividades abiertas sin remediación; gráficos de actividades abiertas por tipo y por criticidad, y la lista de **vencimientos**. |
 | **Auditorías** | Las auditorías del equipo: tipo, alcance, fechas, líder y conclusión. Abre una para ver sus actividades. |
 | **Actividades** | Issues, observaciones, hallazgos y demás actividades, con o sin auditoría, y originadas o no en un programa. |
 | **Relaciones** | Vínculos de las actividades con políticas, controles, riesgos y otros registros. |
 
-**Personalización:** Tipos de auditoría (Interna, Externa, de Certificación…), Tipos de actividad (Issue, Observación, Hallazgo u otros nombres propios), Estados y Criticidad.
+**Personalización:** Tipos de auditoría (los defines tú, p. ej. Interna, Externa o de Certificación), Tipos de actividad (el botón **Crear Issue, Observación y Hallazgo** los crea de una vez, o usa nombres propios), Estados de las auditorías (sugeridos: Planificada, En curso, Completada y Cancelada) y Criticidad.
 
 ## Qué puedes hacer
 
-- Planificar auditorías con objetivo, alcance, fechas, **líder**, grupo asignado y **auditor o firma** (puede ser un tercero registrado).
-- Registrar actividades con criterio (requisito, control o cláusula evaluada), responsable, fecha límite y criticidad.
+- Planificar auditorías (código `AUD-001`…) con tipo (opcional), objetivo, alcance, fechas, **líder**, grupo asignado y **auditor o firma**: un nombre escrito o un tercero registrado, nunca ambos.
+- Registrar actividades (código `AAU-001`…) con tipo (obligatorio), criterio (requisito, control o cláusula evaluada), responsable, fecha límite y criticidad. Su estado es **Abierta**, **En curso**, **Cerrada** o **Riesgo aceptado**.
 - Vincular una actividad a un **programa** y a sus alcances, objetivos o almacenamientos.
-- Definir la **remediación**: con un proyecto, una actividad de proyecto o un enlace externo (p. ej. un ticket de otra herramienta).
+- Definir la **remediación**: con un proyecto, una actividad de proyecto, un enlace externo (p. ej. un ticket de otra herramienta) o una descripción.
+- Eliminar una auditoría conserva sus actividades.
 - Registrar la conclusión de la auditoría.
 - Importar auditorías y actividades desde Excel.

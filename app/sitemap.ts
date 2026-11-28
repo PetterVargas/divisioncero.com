@@ -10,9 +10,30 @@ import { tools } from '@/lib/herramientas/tools';
 
 export const revalidate = false;
 
+function git(args: string[]): string {
+  return execFileSync('git', args, { cwd: process.cwd(), encoding: 'utf-8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+}
+
+/**
+ * Cloudflare clona el repo superficialmente (solo el último commit): ahí `git log`
+ * le da a cada archivo la fecha de HEAD y el sitemap reporta que las ~1.260 URLs
+ * cambiaron en el mismo segundo, con lo que Google deja de confiar en `lastmod`.
+ * Se intenta traer la historia completa; si no se puede, se omite `lastmod`.
+ */
+const hasFullHistory = (() => {
+  try {
+    if (git(['rev-parse', '--is-shallow-repository']) !== 'true') return true;
+    git(['fetch', '--unshallow', '--quiet']);
+    return git(['rev-parse', '--is-shallow-repository']) !== 'true';
+  } catch {
+    return false;
+  }
+})();
+
 // Fecha del último commit que tocó la ruta, para no reportar en cada build que
-// todo el sitio cambió. Si git no está disponible se omite el campo.
+// todo el sitio cambió. Si git o su historia no están disponibles se omite el campo.
 function getGitLastModified(path: string): Date | undefined {
+  if (!hasFullHistory) return undefined;
   try {
     const output = execFileSync('git', ['log', '-1', '--format=%cI', '--', path], {
       cwd: process.cwd(),
