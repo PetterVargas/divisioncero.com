@@ -1,3 +1,5 @@
+import { absoluteLinks } from '@/lib/llms';
+import { baseUrl } from '@/lib/shared';
 import { cyberacademyDocs, ciberseguridadEmpresarialDocs, selfHostingDocs, blogPosts, releasePosts, legalPosts } from 'collections/server';
 import { loader } from 'fumadocs-core/source';
 import { toFumadocsSource } from 'fumadocs-mdx/runtime/server';
@@ -101,5 +103,6 @@ export async function getLLMText(
     | (typeof releases)['$inferPage'],
 ) {
   const processed = await page.data.getText('processed');
-  return `# ${page.data.title} (${page.url})\n\n${processed}`;
+  // URLs absolutas: el Markdown se lee fuera del sitio (LLM, agentes, copiar y pegar).
+  return `# ${page.data.title} (${baseUrl}${page.url})\n\n${absoluteLinks(processed)}`;
 }

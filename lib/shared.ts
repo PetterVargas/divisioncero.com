@@ -40,6 +40,57 @@ export const rssAlternateTypes = {
   'application/rss+xml': [{ title: appName, url: `${baseUrl}/rss.xml` }],
 };
 
+// ─── Entidades de schema.org ──────────────────────────────────────────────────
+// Un único `@id` por entidad: cada página (Kudo, CyberAcademy, blog...) apunta a la
+// misma Organization en vez de declarar otra, así Google y los LLM la reconocen
+// como una sola entidad.
+
+/** `@id` de la Organization DivisionCero (declarada completa en app/layout.tsx). */
+export const organizationId = `${baseUrl}/#organization`;
+/** `@id` del WebSite divisioncero.com. */
+export const websiteId = `${baseUrl}/#website`;
+export const logoUrl = `${baseUrl}/android-chrome-512x512.png`;
+
+export const socialProfiles = [
+  'https://x.com/divisioncero',
+  'https://github.com/PetterVargas',
+  'https://linkedin.com/company/divisioncero',
+  'https://facebook.com/divisioncerocom',
+  'https://instagram.com/divisioncero',
+  'https://youtube.com/@divisioncero',
+  'https://tiktok.com/@divisioncero',
+  'https://discord.com/invite/RPxQTPBfvG',
+];
+
+/** Referencia a la Organization, con lo mínimo que Google pide al `publisher`. */
+export const organizationRef = {
+  '@type': 'Organization',
+  '@id': organizationId,
+  name: appName,
+  url: baseUrl,
+  logo: { '@type': 'ImageObject', url: logoUrl, width: 512, height: 512 },
+};
+
+/** Autores conocidos: el nombre del frontmatter se completa con su URL. */
+const knownAuthors: Record<string, { url: string }> = {
+  'Peter Vargas': { url: 'https://petervargas.com' },
+};
+
+export function personJsonLd(name: string) {
+  return { '@type': 'Person', name, ...knownAuthors[name] };
+}
+
+/**
+ * Tipos de `alternates`: el feed RSS y, si la página la tiene, su versión en
+ * Markdown (`<link rel="alternate" type="text/markdown">`) para agentes y LLM.
+ */
+export function alternateTypes(
+  markdownUrl?: string,
+  rss: Record<string, { title: string; url: string }[]> = rssAlternateTypes,
+) {
+  return markdownUrl ? { ...rss, 'text/markdown': `${baseUrl}${markdownUrl}` } : rss;
+}
+
 /**
  * Builds consistent canonical + Open Graph + Twitter Card metadata for a page.
  * Pages that don't pass `images` get the site-wide default (`homeImageRoute`).
@@ -57,9 +108,12 @@ export function pageMetadata({
   publishedTime,
   authors,
   robots,
+  markdownUrl,
 }: {
   /** Ruta de la página. */
   path: string;
+  /** Ruta de la versión en Markdown de la página, si la tiene. */
+  markdownUrl?: string;
   title: string;
   description?: string;
   images?: string;
@@ -74,7 +128,7 @@ export function pageMetadata({
     description,
     alternates: {
       canonical,
-      types: rssAlternateTypes,
+      types: alternateTypes(markdownUrl),
     },
     openGraph: {
       title,

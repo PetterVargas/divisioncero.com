@@ -2,6 +2,9 @@ import Link from 'next/link';
 import { blog } from '@/lib/source';
 import { BookOpen } from 'lucide-react';
 import { pageMetadata } from '@/lib/shared';
+import { blogJsonLd, jsonLdScript } from '@/lib/json-ld';
+
+const blogDescription = 'Artículos y actualizaciones sobre ciberseguridad y productos DivisionCero.';
 import { HeroGridPage } from '@/components/hero-grid-page';
 
 
@@ -13,8 +16,16 @@ export default function BlogIndexPage() {
     new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
   );
 
+  const jsonLd = blogJsonLd({
+    name: 'Blog de DivisionCero',
+    description: blogDescription,
+    path: '/blog',
+    posts: sortedPosts.map((post) => ({ title: post.data.title, path: post.url, date: post.data.date })),
+  });
+
   return (
     <HeroGridPage>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(jsonLd)} />
       <main className="relative z-10 grow w-full max-w-(--fd-layout-width) mx-auto px-4 py-12">
         <div className="text-center mb-16">
           <div className="flex flex-col items-center justify-center mb-2">
@@ -154,6 +165,6 @@ export function generateMetadata() {
   return pageMetadata({
     path: '/blog',
     title: 'Blog',
-    description: 'Artículos y actualizaciones sobre ciberseguridad y productos DivisionCero.',
+    description: blogDescription,
   });
 }

@@ -56,6 +56,7 @@ export async function generateMetadata(props: PageProps<'/docs/cyberacademy/[[..
   if (!page) notFound();
 
   return pageMetadata({
+    markdownUrl: getCyberacademyPageMarkdownUrl(page).url,
     // Sin traducción propia, la canónica es la versión en español.
     path: page.url,
     title: page.data.title,

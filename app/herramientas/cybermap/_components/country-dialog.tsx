@@ -12,6 +12,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/herramien
 
 import { useMemo } from 'react';
 
+import { getFuentesAbiertas } from '@/lib/fuentes-abiertas';
+
 import { getCyberProfile } from '../_lib/cyber-profiles';
 import type { CountryDetails, CyberProfileEntry } from '../_lib/types';
 
@@ -70,6 +72,14 @@ export function CountryDialog({
 }: CountryDialogProps) {
   const isoCode = countryDetails?.['ISO-alpha2 Code'];
   const cyberProfile = isoCode ? getCyberProfile(isoCode) : undefined;
+  const fuentesAbiertas = useMemo<CyberProfileEntry[] | undefined>(() => {
+    const data = isoCode ? getFuentesAbiertas(isoCode) : undefined;
+    return data?.fuentes.map((f) => ({
+      name: f.name,
+      url: f.url,
+      description: `${f.categoria} · ${f.description} Consulta: ${f.consulta}.`,
+    }));
+  }, [isoCode]);
   const fullscreenContainer = useToolFullscreenContainer();
 
   const describe = (description: string) => description;
@@ -98,7 +108,7 @@ export function CountryDialog({
         </DialogHeader>
 
         <Tabs defaultValue="interestGroups" className="w-full">
-          <TabsList className="grid h-auto w-full grid-cols-2 gap-1 sm:grid-cols-5">
+          <TabsList className="grid h-auto w-full grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-6">
             <TabsTrigger value="interestGroups" className="text-xs sm:text-sm">
               Grupos de interés
             </TabsTrigger>
@@ -109,10 +119,13 @@ export function CountryDialog({
               Ciberseguridad
             </TabsTrigger>
             <TabsTrigger value="dataRegulations" className="text-xs sm:text-sm">
-              Protección de datos
+              Datos
             </TabsTrigger>
             <TabsTrigger value="judicialRequests" className="text-xs sm:text-sm">
-              Solicitudes judiciales
+              Judicial
+            </TabsTrigger>
+            <TabsTrigger value="openSources" className="text-xs sm:text-sm">
+              Fuentes
             </TabsTrigger>
           </TabsList>
 
@@ -150,6 +163,19 @@ export function CountryDialog({
               emptyLabel="Aún no hay contactos de empresas para solicitudes judiciales registrados para este país."
               describe={describe}
             />
+          </TabsContent>
+          <TabsContent value="openSources">
+            <ProfileSection
+              entries={fuentesAbiertas}
+              emptyLabel="Aún no hay fuentes abiertas registradas para este país."
+              describe={describe}
+            />
+            <a
+              href="/cyberacademy/adr/investigaciones-tecnologicas/modulo-3-rastreo-informatico/busqueda-en-fuentes-abiertas"
+              className="text-muted-foreground mt-1 inline-block text-xs hover:underline"
+            >
+              Ver guía de búsqueda en fuentes abiertas en CyberAcademy →
+            </a>
           </TabsContent>
         </Tabs>
 

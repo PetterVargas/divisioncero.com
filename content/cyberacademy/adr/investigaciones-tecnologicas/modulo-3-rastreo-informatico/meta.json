@@ -3,6 +3,7 @@
   "description": "Descripción",
   "pages": [
     "index",
+    "busqueda-en-fuentes-abiertas",
     "rastreo-de-direcciones-ip-y-geolocalizacion",
     "rastreo-de-metadatos-y-huellas-digitales",
     "rastreo-en-redes-sociales-y-dispositivos-moviles"

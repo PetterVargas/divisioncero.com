@@ -1,3 +1,5 @@
+import { absoluteLinks } from '@/lib/llms';
+import { baseUrl } from '@/lib/shared';
 import {
   cyberusuarioDocs, cyberguardianDocs,
   corDocs, cipDocs, cifDocs, capDocs, ccnDocs, thpDocs, diaDocs, adrDocs,
@@ -95,7 +97,8 @@ export async function getLLMText(page: {
   url: string;
 }) {
   const processed = await page.data.getText('processed');
-  return `# ${page.data.title} (${page.url})\n\n${processed}`;
+  // URLs absolutas: el Markdown se lee fuera del sitio (LLM, agentes, copiar y pegar).
+  return `# ${page.data.title} (${baseUrl}${page.url})\n\n${absoluteLinks(processed)}`;
 }
 
 export const allDomainSources = [corSource, cipSource, cifSource, capSource, ccnSource, thpSource, diaSource, adrSource];

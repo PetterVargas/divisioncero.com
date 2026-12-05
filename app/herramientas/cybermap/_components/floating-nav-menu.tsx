@@ -69,12 +69,12 @@ export function FloatingNavMenu() {
   };
 
   return (
-    <div className="border-border bg-background/95 absolute bottom-2 left-1/2 z-50 w-full max-w-md -translate-x-1/2 transform border shadow-lg backdrop-blur-sm">
+    <div className="absolute bottom-6 left-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 transform overflow-hidden rounded-full border border-[#4dae84]/40 bg-black/30 shadow-[0_0_18px_rgba(77,174,132,0.25)] backdrop-blur-md">
       <nav className="flex w-full items-center justify-between">
         <button
           onClick={handlePrevious}
           disabled={startIndex === 0}
-          className="bg-background text-foreground hover:bg-muted flex h-6 w-5 items-center justify-center transition-colors disabled:cursor-not-allowed disabled:opacity-50 md:hidden"
+          className="bg-transparent text-foreground hover:bg-[#4dae84]/15 flex h-7 w-5 items-center justify-center transition-colors disabled:cursor-not-allowed disabled:opacity-50 md:hidden"
         >
           <ChevronLeft size={10} />
         </button>
@@ -85,7 +85,7 @@ export function FloatingNavMenu() {
               key={`mobile-${index}`}
               href={item.href}
               title={item.title}
-              className="border-border bg-background hover:bg-muted flex h-6 flex-1 items-center justify-center border-r text-center text-[10px] transition-colors last:border-r-0 md:hidden"
+              className="border-[#4dae84]/20 bg-transparent hover:bg-[#4dae84]/15 flex h-7 flex-1 items-center justify-center border-r text-center text-[10px] transition-colors last:border-r-0 md:hidden"
               style={{ color: item.color }}
             >
               <span className="font-bold">{item.label}</span>
@@ -97,7 +97,7 @@ export function FloatingNavMenu() {
               key={`tablet-${index}`}
               href={item.href}
               title={item.title}
-              className="border-border bg-background hover:bg-muted hidden h-6 flex-1 items-center justify-center border-r text-center text-[10px] transition-colors last:border-r-0 md:flex lg:hidden"
+              className="border-[#4dae84]/20 bg-transparent hover:bg-[#4dae84]/15 hidden h-7 flex-1 items-center justify-center border-r text-center text-[10px] transition-colors last:border-r-0 md:flex lg:hidden"
               style={{ color: item.color }}
             >
               <span className="font-bold">{item.label}</span>
@@ -109,7 +109,7 @@ export function FloatingNavMenu() {
               key={`desktop-${index}`}
               href={item.href}
               title={item.title}
-              className="border-border bg-background hover:bg-muted hidden h-6 flex-1 items-center justify-center border-r text-center text-[10px] transition-colors last:border-r-0 lg:flex"
+              className="border-[#4dae84]/20 bg-transparent hover:bg-[#4dae84]/15 hidden h-7 flex-1 items-center justify-center border-r text-center text-[10px] transition-colors last:border-r-0 lg:flex"
               style={{ color: item.color }}
             >
               <span className="font-bold">{item.label}</span>
@@ -120,7 +120,7 @@ export function FloatingNavMenu() {
         <button
           onClick={handleNext}
           disabled={startIndex >= navItems.length - 3}
-          className="bg-background text-foreground hover:bg-muted flex h-6 w-5 items-center justify-center transition-colors disabled:cursor-not-allowed disabled:opacity-50 md:hidden"
+          className="bg-transparent text-foreground hover:bg-[#4dae84]/15 flex h-7 w-5 items-center justify-center transition-colors disabled:cursor-not-allowed disabled:opacity-50 md:hidden"
         >
           <ChevronRight size={10} />
         </button>

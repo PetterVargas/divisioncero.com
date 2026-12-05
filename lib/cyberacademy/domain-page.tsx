@@ -10,7 +10,8 @@ import { gitConfig, baseUrl, academyRoute, contentDir } from '@/lib/cyberacademy
 import { getContentFlowNeighbours, allDomainSources, cyberusuarioSource, cyberguardianSource } from '@/lib/cyberacademy/source';
 import { findDuplicateTitles, getSeoTitleAndDescription } from '@/lib/cyberacademy/seo-context';
 import { buildPageMetadata } from '@/lib/cyberacademy/metadata';
-import { JsonLd, courseJsonLd, learningResourceJsonLd, breadcrumbJsonLd } from '@/lib/cyberacademy/json-ld';
+import { JsonLd, courseJsonLd, collectionPageJsonLd, learningResourceJsonLd, breadcrumbJsonLd } from '@/lib/cyberacademy/json-ld';
+import { getCourseWorkload } from '@/lib/cyberacademy/presentaciones';
 import { getBreadcrumbItems } from 'fumadocs-core/breadcrumb';
 import type { Metadata } from 'next';
 
@@ -32,6 +33,37 @@ function getDuplicateTitles() {
 
 function getSeo(source: AnySource, page: any) {
   return getSeoTitleAndDescription(page, source.getPageTree(), getDuplicateTitles());
+}
+
+/**
+ * Portada de la ruta o dominio → CollectionPage; índice de un curso → Course;
+ * cualquier otra página → LearningResource que forma parte de su curso.
+ */
+function pageJsonLd(
+  page: { url: string; slugs: string[] },
+  seo: ReturnType<typeof getSeo>,
+  contentSlug: string,
+  domainRootUrl: string | undefined,
+) {
+  const url = `${baseUrl}${page.url}`;
+  if (page.slugs.length === 0) {
+    return collectionPageJsonLd({ name: seo.title, description: seo.description, url });
+  }
+  if (seo.isCourseRoot || !seo.course) {
+    return courseJsonLd({
+      name: seo.title,
+      description: seo.description,
+      url,
+      workload: getCourseWorkload(contentSlug, page.slugs[0]),
+    });
+  }
+  return learningResourceJsonLd({
+    name: seo.title,
+    description: seo.description,
+    url,
+    courseName: seo.course,
+    courseUrl: domainRootUrl ? `${baseUrl}${domainRootUrl}/${page.slugs[0]}` : undefined,
+  });
 }
 
 type PageFns = {
@@ -63,18 +95,7 @@ export async function renderDomainPage(
 
   return (
     <>
-      <JsonLd
-        data={
-          seo.isCourseRoot || !seo.course
-            ? courseJsonLd({ name: seo.title, description: seo.description, url: `${baseUrl}${page.url}` })
-            : learningResourceJsonLd({
-                name: seo.title,
-                description: seo.description,
-                url: `${baseUrl}${page.url}`,
-                courseName: seo.course,
-              })
-        }
-      />
+      <JsonLd data={pageJsonLd(page, seo, contentSlug, domainRootUrl)} />
       <JsonLd
         data={breadcrumbJsonLd(
           breadcrumbItems.map((item) => ({ name: String(item.name), url: item.url })),
@@ -116,5 +137,6 @@ export async function generateDomainMetadata(
     description: seo.description,
     path: page.url,
     image: fns.getPageImage(page).url,
+    markdownUrl: fns.getPageMarkdownUrl(page).url,
   });
 }

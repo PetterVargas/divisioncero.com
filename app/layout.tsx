@@ -3,7 +3,10 @@ import type { Metadata } from 'next';
 import { Provider } from '@/components/provider';
 import { WhatsAppButton } from '@/components/whatsapp-button';
 import { CookieConsent } from '@/components/cookie-consent';
-import { appName, appDescription, baseUrl, cookieConsentKey, googleTagId, homeImageRoute } from '@/lib/shared';
+import {
+  appName, appDescription, baseUrl, cookieConsentKey, googleTagId, homeImageRoute,
+  organizationId, websiteId, logoUrl, socialProfiles, personJsonLd,
+} from '@/lib/shared';
 import { bannerHideScript, subscribeBannerId } from '@/lib/banner';
 import Script from 'next/script';
 import './global.css';
@@ -18,7 +21,7 @@ const siteDescription =
 const organizationJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  '@id': `${baseUrl}/#organization`,
+  '@id': organizationId,
   name: appName,
   alternateName: ['Division Cero', 'División Cero', 'divisioncero.com'],
   url: baseUrl,
@@ -26,36 +29,28 @@ const organizationJsonLd = {
   slogan: appDescription,
   logo: {
     '@type': 'ImageObject',
-    url: `${baseUrl}/android-chrome-512x512.png`,
+    url: logoUrl,
     width: 512,
     height: 512,
   },
   image: `${baseUrl}${homeImageRoute}`,
-  founder: { '@type': 'Person', name: 'Peter Vargas', url: 'https://petervargas.com' },
+  founder: personJsonLd('Peter Vargas'),
   areaServed: 'Latinoamérica',
   knowsAbout: ['Ciberseguridad', 'Seguridad de la información', 'Gestión de riesgos', 'Cumplimiento normativo', 'Concientización en ciberseguridad'],
-  sameAs: [
-    'https://x.com/divisioncero',
-    'https://github.com/PetterVargas',
-    'https://linkedin.com/company/divisioncero',
-    'https://facebook.com/divisioncerocom',
-    'https://instagram.com/divisioncero',
-    'https://youtube.com/@divisioncero',
-    'https://tiktok.com/@divisioncero',
-    'https://discord.com/invite/RPxQTPBfvG',
-  ],
+  sameAs: socialProfiles,
 };
 
 const websiteJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  '@id': `${baseUrl}/#website`,
+  '@id': websiteId,
   name: appName,
   alternateName: ['Division Cero', 'División Cero'],
-  url: `${baseUrl}/`,
+  // Sin barra final, igual que el canonical que genera Next para la raíz.
+  url: baseUrl,
   description: siteDescription,
   inLanguage: 'es',
-  publisher: { '@id': `${baseUrl}/#organization` },
+  publisher: { '@id': organizationId },
 };
 
 export const metadata: Metadata = {

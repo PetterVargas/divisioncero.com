@@ -1,0 +1,308 @@
+---
+title: Búsqueda en Fuentes Abiertas
+description: Registros públicos para buscar información de personas, empresas y bienes en Latinoamérica, Estados Unidos y España
+---
+
+{/* Archivo generado por scripts/herramientas/fuentes-abiertas-mdx.ts a partir de lib/fuentes-abiertas.ts. No editar a mano. */}
+
+## Descripción
+
+La búsqueda en fuentes abiertas (OSINT, *Open Source Intelligence*) consiste en recolectar y cruzar información
+disponible públicamente para identificar, ubicar o perfilar a una persona, empresa o bien. En una investigación
+tecnológica suele ser el paso que sigue al rastreo técnico: una dirección IP, un número de celular, un correo o un
+alias se convierten en un nombre, un documento de identidad, una empresa o un vehículo gracias a los registros que
+las propias entidades del Estado publican.
+
+Cada país expone registros distintos. Por lo general se encuentran:
+
+- **Identidad y electoral**: vigencia del documento, nombre asociado y puesto de votación.
+- **Antecedentes y sanciones**: antecedentes penales, disciplinarios, fiscales y listas restrictivas.
+- **Procesos judiciales**: expedientes en los que la persona es parte.
+- **Empresas y tributario**: registros mercantiles, socios, representantes legales e identificación tributaria.
+- **Vehículos y bienes**: placas, propietarios, multas e inmuebles.
+- **Seguridad social**: afiliaciones a salud, pensiones y empleador.
+- **Telecomunicaciones**: estado del IMEI y operador de una línea.
+- **Desaparecidos y fallecidos**: registros de personas desaparecidas y cadáveres sin identificar.
+- **Publicaciones oficiales**: diarios oficiales con nombramientos, edictos y constitución de sociedades.
+
+## Buenas prácticas
+
+- **Legalidad y finalidad**: consulta solo lo necesario para el caso y respeta la normativa de protección de datos del
+  país. Que un dato sea público no autoriza cualquier uso.
+- **Evidencia**: registra fecha, hora, URL y captura de pantalla (o PDF) de cada resultado; muchos portales emiten
+  certificados con código de verificación que conviene descargar.
+- **Corroboración**: una sola fuente no basta. Cruza el resultado con al menos otra fuente independiente.
+- **Disponibilidad**: los portales cambian de dirección con frecuencia y varios exigen captcha o bloquean conexiones
+  desde fuera del país. Si un enlace falla, búscalo desde el sitio principal de la entidad.
+- **Huella del investigador**: consulta desde un equipo y una red destinados a la investigación, nunca desde tus
+  cuentas personales.
+
+<Callout title="CyberMap">
+  Estas fuentes también están en [CyberMap](/herramientas/cybermap): abre un país y entra en la pestaña
+  **Fuentes abiertas** para ir directo a cada consulta.
+</Callout>
+
+## Latinoamérica
+
+### Argentina
+
+| Fuente | Categoría | Información | Datos de consulta |
+| --- | --- | --- | --- |
+| [Padrón electoral nacional](https://www.padron.gob.ar/) | Identidad y electoral | Datos del elector y lugar de votación. | DNI, sexo y distrito |
+| [BCRA – Central de Deudores](https://www.bcra.gob.ar/situacion-crediticia/) | Antecedentes y sanciones | Situación crediticia de personas y empresas en el sistema financiero, y cheques rechazados. | CUIT, CUIL o CDI |
+| [Poder Judicial de la Nación – Consulta de causas](https://scw.pjn.gov.ar/scw/home.seam) | Procesos judiciales | Expedientes de los fueros nacionales y federales. | Número de expediente o nombre de la parte |
+| [ARCA (ex AFIP) – Constancia de inscripción](https://seti.afip.gob.ar/padron-puc-constancia-internet/ConsultaConstanciaAction.do) | Empresas y tributario | Nombre o razón social, domicilio fiscal, actividades e impuestos inscritos. | CUIT |
+| [DNRPA – Radicación de dominio](https://www.dnrpa.gov.ar/portal_dnrpa/radicacion2.php) | Vehículos y bienes | Registro seccional donde está radicado un vehículo. | Dominio (placa) |
+| [SIFEBU – Personas extraviadas](https://www.argentina.gob.ar/seguridad/personasextraviadas) | Desaparecidos y fallecidos | Búsquedas activas del Sistema Federal de Búsqueda de Personas. | Listado y nombre |
+| [Boletín Oficial](https://www.boletinoficial.gob.ar/) | Publicaciones oficiales | Designaciones, constituciones de sociedades y edictos. | Texto libre, nombre o razón social |
+
+### Bolivia
+
+| Fuente | Categoría | Información | Datos de consulta |
+| --- | --- | --- | --- |
+| [OEP – Yo Participo](https://yoparticipo.oep.org.bo/) | Identidad y electoral | Habilitación y recinto de votación del ciudadano. | Cédula de identidad y fecha de nacimiento |
+| [Órgano Judicial](https://www.organojudicial.gob.bo/) | Procesos judiciales | Portal con acceso a consulta de causas y jurisprudencia. | Número de causa o partes |
+| [SEPREC – Registro de Comercio](https://www.seprec.gob.bo/) | Empresas y tributario | Matrícula de comercio, socios y representantes legales. | Razón social o matrícula |
+| [Impuestos Nacionales – SIAT](https://siat.impuestos.gob.bo/) | Empresas y tributario | Sistema SIAT: consulta de padrón y validación de NIT. | NIT |
+| [RUAT – Vehículos e inmuebles](https://www.ruat.gob.bo/) | Vehículos y bienes | Datos técnicos e impuestos de vehículos e inmuebles por municipio. | Placa, PTA o número de inmueble |
+| [Gaceta Oficial de Bolivia](https://www.gacetaoficialdebolivia.gob.bo/) | Publicaciones oficiales | Normas y disposiciones publicadas. | Texto libre |
+
+### Brasil
+
+| Fuente | Categoría | Información | Datos de consulta |
+| --- | --- | --- | --- |
+| [Receita Federal – Situação cadastral do CPF](https://servicos.receita.fazenda.gov.br/servicos/cpf/consultasituacao/consultapublica.asp) | Identidad y electoral | Nombre y situación del CPF. | CPF y fecha de nacimiento |
+| [TSE – DivulgaCandContas](https://divulgacandcontas.tse.jus.br/) | Identidad y electoral | Candidatos, bienes declarados y financiación de campañas. | Nombre del candidato, elección y municipio |
+| [CNJ – Banco Nacional de Medidas Penais e Prisões (BNMP)](https://portalbnmp.cnj.jus.br/) | Antecedentes y sanciones | Órdenes de captura vigentes. | Nombre, CPF o nombre de la madre |
+| [Portal da Transparência](https://portaldatransparencia.gov.br/) | Antecedentes y sanciones | Servidores públicos, beneficios sociales y empresas sancionadas (CEIS/CNEP). | Nombre, CPF o CNPJ |
+| [JusBrasil](https://www.jusbrasil.com.br/) | Procesos judiciales | Buscador privado de procesos y diarios de justicia. | Nombre o número de proceso |
+| [Receita Federal – Comprovante de CNPJ](https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp) | Empresas y tributario | Razón social, socios, dirección y actividad de la empresa. | CNPJ |
+| [Diário Oficial da União](https://www.in.gov.br/) | Publicaciones oficiales | Nombramientos, contratos y actos oficiales. | Texto libre o nombre |
+
+### Chile
+
+| Fuente | Categoría | Información | Datos de consulta |
+| --- | --- | --- | --- |
+| [Registro Civil – Vigencia de documento](https://portal.nuevosidiv.registrocivil.cl/document-validity) | Identidad y electoral | Indica si una cédula o pasaporte está vigente. | RUN, tipo y número de documento |
+| [Servel – Consulta de datos electorales](https://www.servel.cl/) | Identidad y electoral | Inscripción electoral, circunscripción y local de votación. | RUN |
+| [Nombre, RUT y Firma](https://www.nombrerutyfirma.com/) | Identidad y electoral | Buscador privado que relaciona nombre, RUT y dirección electoral. | Nombre o RUT |
+| [Registro de inhabilidades para trabajar con menores](https://inhabilidades.srcei.cl/ConsInhab/consultaInhabilidad.do) | Antecedentes y sanciones | Personas condenadas por delitos sexuales contra menores. | RUN |
+| [Poder Judicial – Oficina Judicial Virtual](https://oficinajudicialvirtual.pjud.cl/) | Procesos judiciales | Consulta unificada de causas por competencia. | RIT, RUC, RUT o nombre |
+| [SII – Situación tributaria de terceros](https://www2.sii.cl/stc/noauthz) | Empresas y tributario | Razón social, actividades económicas e inicio de actividades. | RUT |
+| [Registro de Empresas y Sociedades](https://www.registrodeempresasysociedades.cl/) | Empresas y tributario | Empresas constituidas por «Tu empresa en un día», socios y anotaciones. | RUT o razón social |
+| [Diario Oficial](https://www.diariooficial.interior.gob.cl/) | Publicaciones oficiales | Constituciones de sociedades, normas y notificaciones. | Texto libre o RUT |
+
+### Colombia
+
+| Fuente | Categoría | Información | Datos de consulta |
+| --- | --- | --- | --- |
+| [Registraduría – Estado de la cédula](https://certvigenciacedula.registraduria.gov.co/Datos.aspx) | Identidad y electoral | Vigencia de la cédula de ciudadanía. | Número de cédula y fecha de expedición |
+| [Registraduría – Lugar de votación](https://wsp.registraduria.gov.co/censo/consultar/) | Identidad y electoral | Departamento, municipio, puesto y mesa de votación. | Número de cédula |
+| [Policía Nacional – Antecedentes judiciales](https://antecedentes.policia.gov.co:7005/WebJudicial/) | Antecedentes y sanciones | Antecedentes penales y requerimientos judiciales vigentes; devuelve el nombre del titular. | Cédula o cédula de extranjería, requiere captcha |
+| [Policía Nacional – Medidas correctivas (RNMC)](https://srvcnpc.policia.gov.co/PSC/frm_cnp_consulta.aspx) | Antecedentes y sanciones | Medidas correctivas por infracciones al Código Nacional de Policía; muestra el nombre aunque no haya registros. | Número de identificación, comparendo o expediente |
+| [Procuraduría – Antecedentes disciplinarios](https://www.procuraduria.gov.co/Pages/Consulta-de-Antecedentes.aspx) | Antecedentes y sanciones | Sanciones e inhabilidades disciplinarias; genera certificado en PDF. | Cédula, NIT o cédula de extranjería |
+| [Contraloría – Antecedentes fiscales](https://www.contraloria.gov.co/web/guest/persona-natural) | Antecedentes y sanciones | Responsabilidad fiscal de personas naturales y jurídicas; permite verificar certificados. | Tipo y número de documento, requiere captcha |
+| [Rama Judicial – SIRNA](https://sirna.ramajudicial.gov.co/) | Antecedentes y sanciones | Tarjeta profesional, licencia temporal y antecedentes disciplinarios de abogados. | Cédula o número de tarjeta profesional |
+| [Supervigilancia – Personal de vigilancia](https://www.supervigilancia.gov.co/) | Antecedentes y sanciones | Empresas de vigilancia y personal acreditado. | Identificación, nombres o NIT de la empresa |
+| [INPEC – Población privada de la libertad](https://www.inpec.gov.co/) | Antecedentes y sanciones | Ubicación de personas privadas de la libertad y establecimientos carcelarios. | Identificación y primer apellido, requiere captcha |
+| [Rama Judicial – Consulta de procesos](https://consultaprocesos.ramajudicial.gov.co/Procesos/Index) | Procesos judiciales | Procesos judiciales, despacho y actuaciones. | Número de radicación o nombre / razón social de las partes |
+| [Fiscalía – Consulta de denuncias](https://www.fiscalia.gov.co/servicios-de-informacion-al-ciudadano/consultas/) | Procesos judiciales | Estado de la denuncia, fiscalía asignada y datos de ubicación (Ley 906 y Ley 1098). | Número de noticia criminal, requiere captcha |
+| [DIAN – Estado del RUT](https://muisca.dian.gov.co/WebRutMuisca/DefConsultaEstadoRUT.faces) | Empresas y tributario | Estado del registro y razón social o nombre del contribuyente. | NIT |
+| [RUES – Registro Único Empresarial](https://www.rues.org.co/) | Empresas y tributario | Matrícula mercantil, establecimientos, representantes y estado de la empresa. | Razón social, NIT, cédula o matrícula |
+| [Supersociedades – Consulta de sociedades](https://siis.ia.supersociedades.gov.co/) | Empresas y tributario | Datos básicos, actividad económica, direcciones y administradores de sociedades. | NIT o razón social |
+| [Páginas Amarillas](https://www.paginasamarillas.com.co/) | Empresas y tributario | Dirección y teléfonos de empresas. | Nombre, ciudad o actividad |
+| [RUNT – Consulta de vehículos](https://portalpublico.runt.gov.co/#/consulta-vehiculo/consulta/consulta-ciudadana) | Vehículos y bienes | Estado del vehículo, SOAT, revisión técnico-mecánica, gravámenes y licencias de conducción. | Placa o VIN y documento del propietario, requiere captcha |
+| [SIMIT – Multas y comparendos](https://www.fcm.org.co/simit/#/home-public) | Vehículos y bienes | Comparendos y multas de tránsito a nivel nacional. | Documento o placa |
+| [Movilidad Bogotá – Vehículos inmovilizados](https://www.movilidadbogota.gov.co/) | Vehículos y bienes | Vehículos inmovilizados en patios de Bogotá. | Placa |
+| [Supernotariado – Certificado de tradición](https://certificados.supernotariado.gov.co/) | Vehículos y bienes | Titularidad, gravámenes y anotaciones de inmuebles. | Matrícula inmobiliaria |
+| [DIMAR – Consulta de naves](https://www.dimar.mil.co/) | Vehículos y bienes | Información de naves y artefactos navales. | Nombre de la nave o matrícula |
+| [ADRES – Consulta de afiliados (BDUA)](https://www.adres.gov.co/consulte-su-eps) | Seguridad social | EPS, régimen y estado de afiliación en salud (antes FOSYGA). | Tipo y número de documento, requiere captcha |
+| [RUAF – Registro Único de Afiliados](https://ruaf.sispro.gov.co/) | Seguridad social | Afiliaciones a salud, pensiones, riesgos laborales, cajas de compensación y cesantías. | Tipo y número de documento |
+| [SISBÉN – Consulta de grupo](https://reportes.sisben.gov.co/dnp_sisbenconsulta) | Seguridad social | Grupo Sisbén IV, municipio y fecha de la encuesta. | Tipo y número de documento |
+| [IMEI Colombia](https://www.imeicolombia.com.co/) | Telecomunicaciones | Indica si un celular está reportado como hurtado o extraviado. | Número IMEI, requiere captcha |
+| [Portabilidad numérica](https://www.portabilidadcolombia.com.co/) | Telecomunicaciones | Operador actual de una línea y su historial de portabilidad. | Número celular, requiere captcha |
+| [Policía Nacional – Cuadrantes](https://www.policia.gov.co/directorio/cuadrante) | Telecomunicaciones | Cuadrante, funcionario y celular asignado por zona. | Ubicación en el mapa |
+| [Policía Nacional – Documentos extraviados](https://www.policia.gov.co/contenido/perdio-o-extravio-documentos-o-elementos) | Desaparecidos y fallecidos | Documentos reportados como extraviados; permite generar la constancia. | Tipo y número de documento |
+| [Medicina Legal – Consultas públicas (SIRDEC)](https://www.medicinalegal.gov.co/) | Desaparecidos y fallecidos | En «Consultas públicas SIRDEC»: cadáveres ingresados, no reclamados y personas desaparecidas reportadas. | Nombres, apellidos y documento, o rango de fechas |
+
+### Costa Rica
+
+| Fuente | Categoría | Información | Datos de consulta |
+| --- | --- | --- | --- |
+| [TSE – Consulta de cédula](https://servicioselectorales.tse.go.cr/chc/consulta_cedula.aspx) | Identidad y electoral | Nombre, fecha de nacimiento, padres y estado civil. | Número de cédula o nombre |
+| [Poder Judicial](https://pj.poder-judicial.go.cr/) | Procesos judiciales | Gestión en línea de expedientes (requiere usuario o firma digital) y jurisprudencia (Nexus). | Número de expediente |
+| [Registro Nacional (RNP Digital)](https://www.rnpdigital.com/) | Empresas y tributario | Personas jurídicas, bienes inmuebles y vehículos. | Cédula jurídica, placa o finca |
+| [Hacienda – Situación tributaria](https://www.hacienda.go.cr/ATV/frmConsultaSituTributaria.aspx) | Empresas y tributario | Situación y actividades del contribuyente. | Cédula física o jurídica |
+| [Diario Oficial La Gaceta](https://www.imprentanacional.go.cr/gaceta/) | Publicaciones oficiales | Edictos, avisos y publicaciones oficiales. | Texto libre |
+
+### Cuba
+
+| Fuente | Categoría | Información | Datos de consulta |
+| --- | --- | --- | --- |
+| [Gaceta Oficial de la República de Cuba](https://www.gacetaoficial.gob.cu/) | Publicaciones oficiales | Normas, nombramientos y disposiciones publicadas. Los registros de personas no ofrecen consulta pública en línea. | Texto libre |
+
+### Ecuador
+
+| Fuente | Categoría | Información | Datos de consulta |
+| --- | --- | --- | --- |
+| [CNE – Lugar de votación](https://lugarvotacion.cne.gob.ec/) | Identidad y electoral | Nombre, provincia, cantón y recinto electoral. | Número de cédula |
+| [Ministerio del Interior – Antecedentes penales](https://certificados.ministeriodelinterior.gob.ec/gestorcertificados/antecedentes/) | Antecedentes y sanciones | Certificado de antecedentes penales. | Cédula o pasaporte |
+| [Función Judicial – Consulta de procesos (e-SATJE)](https://procesosjudiciales.funcionjudicial.gob.ec/) | Procesos judiciales | Procesos en los que una persona es actor o demandado. | Cédula, nombre o número de proceso |
+| [SRI – Consulta de RUC](https://srienlinea.sri.gob.ec/sri-en-linea/SriRucWeb/ConsultaRuc/Consultas/consultaRuc) | Empresas y tributario | Razón social, estado, actividad y establecimientos. | RUC o razón social |
+| [Superintendencia de Compañías](https://appscvsgen.supercias.gob.ec/consultaCompanias/societario/busquedaCompanias.jsf) | Empresas y tributario | Accionistas, administradores y documentos de compañías. | RUC, expediente o nombre |
+| [Registro Oficial](https://www.registroficial.gob.ec/) | Publicaciones oficiales | Normas y publicaciones oficiales. | Texto libre |
+
+### El Salvador
+
+| Fuente | Categoría | Información | Datos de consulta |
+| --- | --- | --- | --- |
+| [Tribunal Supremo Electoral](https://www.tse.gob.sv/) | Identidad y electoral | Consulta del registro electoral. | Número de DUI |
+| [Órgano Judicial](https://www.csj.gob.sv/) | Procesos judiciales | Jurisprudencia y servicios judiciales. | Texto libre o expediente |
+| [Centro Nacional de Registros (CNR)](https://www.cnr.gob.sv/) | Empresas y tributario | Registro de comercio y de la propiedad raíz. | Nombre, matrícula o NIT |
+| [Diario Oficial](https://www.diariooficial.gob.sv/) | Publicaciones oficiales | Edictos, avisos y disposiciones. | Texto libre |
+
+### Guatemala
+
+| Fuente | Categoría | Información | Datos de consulta |
+| --- | --- | --- | --- |
+| [RENAP](https://www.renap.gob.gt/) | Identidad y electoral | Registro Nacional de las Personas y verificación de DPI. | CUI |
+| [TSE – Consulta de empadronamiento](https://www.tse.org.gt/) | Identidad y electoral | Situación del ciudadano en el padrón electoral. | CUI / DPI |
+| [Organismo Judicial](https://www.oj.gob.gt/) | Procesos judiciales | Consulta de expedientes y servicios judiciales. | Número de expediente |
+| [SAT – Consulta de NIT](https://portal.sat.gob.gt/portal/consulta-cui-nit/) | Empresas y tributario | Nombre asociado a un NIT o CUI. | NIT o CUI |
+| [Registro Mercantil](https://www.registromercantil.gob.gt/) | Empresas y tributario | Sociedades, empresas y representantes legales. | Nombre o número de registro |
+| [Diario de Centro América](https://dca.gob.gt/) | Publicaciones oficiales | Diario oficial: edictos y publicaciones legales. | Texto libre |
+
+### Honduras
+
+| Fuente | Categoría | Información | Datos de consulta |
+| --- | --- | --- | --- |
+| [Registro Nacional de las Personas (RNP)](https://www.rnp.hn/) | Identidad y electoral | Servicios de identidad y registro civil. | Número de identidad |
+| [Consejo Nacional Electoral](https://www.cne.hn/) | Identidad y electoral | Consulta del censo y centro de votación. | Número de identidad |
+| [Poder Judicial](https://www.poderjudicial.gob.hn/) | Procesos judiciales | Servicios de consulta judicial y jurisprudencia. | Número de expediente |
+| [SAR – Servicio de Administración de Rentas](https://www.sar.gob.hn/) | Empresas y tributario | Consulta de RTN y contribuyentes. | RTN |
+
+### México
+
+| Fuente | Categoría | Información | Datos de consulta |
+| --- | --- | --- | --- |
+| [RENAPO – Consulta de CURP](https://www.gob.mx/curp/) | Identidad y electoral | Nombre completo, fecha y entidad de nacimiento. | CURP o nombre, fecha y entidad de nacimiento |
+| [SEP – Registro Nacional de Profesionistas](https://www.cedulaprofesional.sep.gob.mx/) | Identidad y electoral | Cédulas profesionales, título e institución. | Nombre o número de cédula |
+| [Plataforma Digital Nacional](https://www.plataformadigitalnacional.org/) | Antecedentes y sanciones | Servidores públicos sancionados y declaraciones patrimoniales. | Nombre o institución |
+| [SAT – Listado 69-B (EFOS)](http://omawww.sat.gob.mx/cifras_sat/Paginas/datos/vinculo.html?page=ListCompleta69B.html) | Antecedentes y sanciones | Contribuyentes con operaciones presuntamente inexistentes. | RFC o razón social |
+| [SAT – Validación de RFC](https://agsc.siat.sat.gob.mx/PTSC/ValidaRFC/index.jsf) | Empresas y tributario | Indica si un RFC está registrado. | RFC |
+| [SIGER – Registro Público de Comercio](https://rpc.economia.gob.mx/siger2/xhtml/login/login.xhtml) | Empresas y tributario | Actos mercantiles, socios y apoderados. | Razón social o folio mercantil |
+| [REPUVE – Registro Público Vehicular](https://www.repuve.gob.mx/) | Vehículos y bienes | Datos del vehículo y reporte de robo. | Placa, NIV o folio |
+| [Registro Nacional de Personas Desaparecidas](https://versionpublicarnpdno.segob.gob.mx/) | Desaparecidos y fallecidos | Versión pública del RNPDNO. | Filtros por entidad, fecha y características |
+| [Diario Oficial de la Federación](https://dof.gob.mx/) | Publicaciones oficiales | Edictos, nombramientos y disposiciones. | Texto libre |
+
+### Nicaragua
+
+| Fuente | Categoría | Información | Datos de consulta |
+| --- | --- | --- | --- |
+| [Poder Judicial](https://www.poderjudicial.gob.ni/) | Procesos judiciales | Consulta de expedientes y servicios judiciales. | Número de expediente |
+| [Dirección General de Ingresos (DGI)](https://www.dgi.gob.ni/) | Empresas y tributario | Consulta de contribuyentes y RUC. | RUC |
+
+### Panamá
+
+| Fuente | Categoría | Información | Datos de consulta |
+| --- | --- | --- | --- |
+| [Tribunal Electoral](https://www.tribunal-electoral.gob.pa/) | Identidad y electoral | Verificación de cédula y centro de votación. | Número de cédula |
+| [Órgano Judicial](https://www.organojudicial.gob.pa/) | Procesos judiciales | Consulta de expedientes y fallos. | Número de expediente |
+| [Registro Público de Panamá](https://www.rp.gob.pa/) | Empresas y tributario | Sociedades anónimas, directores, dignatarios y fincas. | Nombre de la sociedad, folio o finca |
+| [DGI – e-Tax](https://etax2.mef.gob.pa/) | Empresas y tributario | Consulta de RUC y contribuyentes. | RUC |
+| [Gaceta Oficial](https://www.gacetaoficial.gob.pa/) | Publicaciones oficiales | Normas, edictos y avisos oficiales. | Texto libre |
+
+### Paraguay
+
+| Fuente | Categoría | Información | Datos de consulta |
+| --- | --- | --- | --- |
+| [TSJE – Consulta de padrón](https://www.tsje.gov.py/) | Identidad y electoral | Datos del elector y local de votación. | Número de cédula |
+| [Poder Judicial – Consulta de casos](https://www.csj.gov.py/) | Procesos judiciales | Expedientes y jurisprudencia. | Número de expediente o partes |
+| [DNIT – Consulta de RUC](https://www.dnit.gov.py/) | Empresas y tributario | Nombre o razón social y estado del contribuyente. | RUC o cédula |
+
+### Perú
+
+| Fuente | Categoría | Información | Datos de consulta |
+| --- | --- | --- | --- |
+| [JNE – Infogob](https://infogob.jne.gob.pe/) | Identidad y electoral | Trayectoria de candidatos y autoridades electas. | Nombre o DNI |
+| [REDAM – Deudores alimentarios morosos](https://casillas.pj.gob.pe/redam/) | Antecedentes y sanciones | Personas con deudas alimentarias declaradas por un juez. | Nombre o DNI |
+| [Registro Nacional de Sanciones contra Servidores Civiles](https://www.sanciones.gob.pe/) | Antecedentes y sanciones | Servidores públicos destituidos, inhabilitados o suspendidos. | Nombre o DNI |
+| [Poder Judicial – Consulta de expedientes (CEJ)](https://cej.pj.gob.pe/cej/forms/busquedaform.html) | Procesos judiciales | Expedientes judiciales y sus actuaciones. | Número de expediente o nombre de la parte |
+| [SUNAT – Consulta RUC](https://e-consultaruc.sunat.gob.pe/cl-ti-itmrconsruc/FrameCriterioBusquedaWeb.jsp) | Empresas y tributario | Razón social, estado, domicilio fiscal y representantes legales. | RUC, DNI o nombre |
+| [SUNARP – Consulta vehicular](https://www.sunarp.gob.pe/consulta-vehicular.html) | Vehículos y bienes | Características y propietarios de un vehículo. | Placa |
+| [Diario Oficial El Peruano](https://diariooficial.elperuano.pe/) | Publicaciones oficiales | Normas legales, edictos y nombramientos. | Texto libre |
+
+### República Dominicana
+
+| Fuente | Categoría | Información | Datos de consulta |
+| --- | --- | --- | --- |
+| [Junta Central Electoral](https://jce.gob.do/) | Identidad y electoral | Servicios de consulta de cédula y padrón. | Número de cédula |
+| [Poder Judicial](https://poderjudicial.gob.do/) | Procesos judiciales | Consulta de expedientes y sentencias. | Número de expediente o partes |
+| [DGII – Consulta de RNC](https://dgii.gov.do/app/WebApps/ConsultasWeb2/ConsultasWeb/consultas/rnc.aspx) | Empresas y tributario | Nombre o razón social, estado y actividad del contribuyente. | RNC, cédula o nombre |
+
+### Uruguay
+
+| Fuente | Categoría | Información | Datos de consulta |
+| --- | --- | --- | --- |
+| [Corte Electoral](https://www.gub.uy/corte-electoral/) | Identidad y electoral | Consulta de credencial y lugar de votación. | Serie y número de credencial |
+| [BCU – Central de Riesgos](https://www.gub.uy/tramites/consultas-central-riesgos-crediticios) | Antecedentes y sanciones | Endeudamiento de personas y empresas en el sistema financiero. | Documento; requiere crear una cuenta gratuita |
+| [Poder Judicial – Consulta de expedientes](https://expedientes.poderjudicial.gub.uy/) | Procesos judiciales | Expedientes y movimientos en sede judicial. | IUE (número de expediente) |
+| [IMPO – Diario Oficial](https://www.impo.com.uy/) | Publicaciones oficiales | Normas, avisos y publicaciones de sociedades. | Texto libre |
+
+### Venezuela
+
+| Fuente | Categoría | Información | Datos de consulta |
+| --- | --- | --- | --- |
+| [CNE – Consulta de datos](http://www.cne.gob.ve/web/registro_electoral/ce.php) | Identidad y electoral | Nombre completo, estado, municipio y centro de votación. | Nacionalidad y número de cédula |
+| [Tribunal Supremo de Justicia](http://www.tsj.gob.ve/) | Procesos judiciales | Decisiones y consulta de expedientes. | Texto libre o expediente |
+| [SENIAT – Consulta de RIF](http://contribuyente.seniat.gob.ve/BuscaRif/BuscaRif.jsp) | Empresas y tributario | Nombre o razón social asociado a un RIF. | RIF o cédula |
+| [IVSS – Cuenta individual](http://www.ivss.gob.ve:28083/CuentaIndividualIntranet/) | Seguridad social | Afiliación al seguro social, empresa y fecha de ingreso. | Nacionalidad, cédula y fecha de nacimiento |
+
+## Estados Unidos y España
+
+### España
+
+| Fuente | Categoría | Información | Datos de consulta |
+| --- | --- | --- | --- |
+| [Censo de letrados – Abogacía Española](https://www.abogacia.es/servicios-abogacia/censo-de-letrados/) | Identidad y electoral | Comprueba si una persona está colegiada como abogado y en qué colegio. | Nombre y apellidos |
+| [AEAT – Listado de deudores](https://sede.agenciatributaria.gob.es/Sede/procedimientos/RA26.shtml) | Antecedentes y sanciones | Personas y sociedades con deudas tributarias firmes superiores a 600.000 €; se publica cada año y está disponible durante tres meses. | Nombre, razón social o NIF |
+| [CENDOJ – Buscador de jurisprudencia](https://www.poderjudicial.es/search/indexAN.jsp) | Procesos judiciales | Sentencias anonimizadas de todos los órganos judiciales. | Texto libre, órgano y fecha |
+| [BORME – Boletín Oficial del Registro Mercantil](https://www.boe.es/diario_borme/) | Empresas y tributario | Constituciones, nombramientos y ceses de administradores. | Razón social o nombre del administrador |
+| [Registradores de España](https://www.registradores.org/) | Empresas y tributario | Notas simples del Registro Mercantil y de la Propiedad (de pago). | Razón social, NIF o finca |
+| [DGT – Informe de vehículo](https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/) | Vehículos y bienes | Titularidad, cargas, ITV e historial del vehículo. | Matrícula o bastidor |
+| [Sede Electrónica del Catastro](https://www.sedecatastro.gob.es/) | Vehículos y bienes | Datos no protegidos de inmuebles: ubicación, superficie y uso. | Referencia catastral o dirección |
+| [Portal de Subastas del BOE](https://subastas.boe.es/) | Vehículos y bienes | Bienes embargados en subasta judicial y administrativa. | Tipo de bien, provincia u órgano |
+| [BOE – Tablón Edictal Único](https://www.boe.es/buscar/notificaciones.php) | Publicaciones oficiales | Notificaciones a personas no localizadas. | Nombre o NIF |
+
+### Estados Unidos
+
+| Fuente | Categoría | Información | Datos de consulta |
+| --- | --- | --- | --- |
+| [FEC – Contribuciones individuales](https://www.fec.gov/data/receipts/individual-contributions/) | Identidad y electoral | Donaciones políticas con nombre, ciudad, empleador y ocupación. | Nombre, ciudad o empleador |
+| [OFAC – Sanctions List Search](https://sanctionssearch.ofac.treas.gov/) | Antecedentes y sanciones | Personas y entidades sancionadas por EE. UU. (Lista Clinton / SDN). | Nombre, documento o país |
+| [NSOPW – Registro de agresores sexuales](https://www.nsopw.gov/) | Antecedentes y sanciones | Registro nacional que agrega los registros estatales. | Nombre o dirección |
+| [Federal Bureau of Prisons – Inmate Locator](https://www.bop.gov/inmateloc/) | Antecedentes y sanciones | Reclusos federales desde 1982 y su ubicación. | Nombre o número de registro |
+| [VINELink](https://www.vinelink.com/) | Antecedentes y sanciones | Estado de custodia de reclusos en cárceles estatales y del condado. | Nombre o número de recluso |
+| [FBI Most Wanted](https://www.fbi.gov/wanted) | Antecedentes y sanciones | Personas buscadas por el FBI. | Listado y nombre |
+| [PACER](https://pacer.uscourts.gov/) | Procesos judiciales | Expedientes de tribunales federales (de pago por página). | Nombre de la parte o número de caso |
+| [CourtListener](https://www.courtlistener.com/) | Procesos judiciales | Opiniones judiciales y espejo gratuito de expedientes de PACER. | Nombre, caso o texto libre |
+| [SEC EDGAR](https://www.sec.gov/edgar/search/) | Empresas y tributario | Reportes de empresas cotizadas, directivos y accionistas. | Empresa, persona o CIK |
+| [NICB VINCheck](https://www.nicb.org/vincheck) | Vehículos y bienes | Vehículos reportados como robados o pérdida total. | VIN |
+| [FAA Aircraft Registry](https://registry.faa.gov/aircraftinquiry/) | Vehículos y bienes | Propietario y datos de aeronaves registradas. | Número N, nombre o serie |
+| [FCC ULS – Licencias de radio](https://wireless2.fcc.gov/UlsApp/UlsSearch/searchLicense.jsp) | Telecomunicaciones | Titulares de licencias de radioaficionado y comerciales. | Nombre o indicativo |
+| [NamUs](https://namus.nij.ojp.gov/) | Desaparecidos y fallecidos | Personas desaparecidas y restos sin identificar. | Nombre, estado y características |
+
+## Fuentes internacionales
+
+Útiles para cualquier país, en especial para listas restrictivas y estructuras societarias en el exterior.
+
+| Fuente | Categoría | Información | Datos de consulta |
+| --- | --- | --- | --- |
+| [INTERPOL – Notificaciones rojas](https://www.interpol.int/es/Como-trabajamos/Notificaciones/Notificaciones-rojas/Ver-las-notificaciones-rojas) | Antecedentes y sanciones | Personas buscadas con circular roja. | Nombre, nacionalidad, sexo y edad |
+| [Lista consolidada de sanciones del Consejo de Seguridad de la ONU](https://main.un.org/securitycouncil/es/content/un-sc-consolidated-list) | Antecedentes y sanciones | Personas y entidades sancionadas por la ONU. | Nombre |
+| [OpenSanctions](https://www.opensanctions.org/) | Antecedentes y sanciones | Sanciones, personas expuestas políticamente (PEP) y listas de vigilancia de decenas de países. | Nombre o empresa |
+| [Banco Mundial – Firmas inhabilitadas](https://www.worldbank.org/en/projects-operations/procurement/debarred-firms) | Antecedentes y sanciones | Personas y empresas inhabilitadas para contratar con el Banco Mundial. | Nombre o país |
+| [OpenCorporates](https://opencorporates.com/) | Empresas y tributario | Base abierta de empresas de más de 140 jurisdicciones. | Razón social o nombre del directivo |
+| [ICIJ Offshore Leaks](https://offshoreleaks.icij.org/) | Empresas y tributario | Sociedades offshore de Panama Papers, Pandora Papers y otras filtraciones. | Nombre, empresa o dirección |
+| [INTERPOL – Notificaciones amarillas](https://www.interpol.int/es/Como-trabajamos/Notificaciones/Notificaciones-amarillas/Ver-las-notificaciones-amarillas) | Desaparecidos y fallecidos | Personas desaparecidas, en especial menores. | Nombre, nacionalidad, sexo y edad |
+| [Wayback Machine](https://web.archive.org/) | Publicaciones oficiales | Versiones archivadas de sitios web y perfiles eliminados. | URL |

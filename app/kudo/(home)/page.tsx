@@ -1,3 +1,4 @@
+import { kudoJsonLd } from '@/lib/kudo/source';
 import type { Metadata } from 'next';
 import { appDescription, homeImageRoute, defaultOpenGraph, kudoRoute } from '@/lib/kudo/shared';
 import { HomeContent } from './home-content';
@@ -37,5 +38,10 @@ export function generateMetadata(): Metadata {
 }
 
 export default function HomePage() {
-  return <HomeContent />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(kudoJsonLd(appDescription)) }} />
+      <HomeContent />
+    </>
+  );
 }
