@@ -64,7 +64,7 @@ ${absolute(nested(selfHosting))}
 - [Releases](${baseUrl}/releases): lanzamientos y actualizaciones de la plataforma.
 - [Legal](${baseUrl}/legal): términos, privacidad y demás documentos legales.
 - [RSS](${baseUrl}/rss.xml): feed del blog y releases.
-- [Contenido completo de la documentación](${baseUrl}/llms-full.txt)
+- [Contenido completo del blog y la documentación](${baseUrl}/llms-full.txt)
 `;
 
   return textResponse(content);

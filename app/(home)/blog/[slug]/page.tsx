@@ -6,7 +6,8 @@ import defaultMdxComponents from 'fumadocs-ui/mdx';
 import { blog, getBlogPageImage, getBlogPageMarkdownUrl } from '@/lib/source';
 import { MarkdownCopyButton } from 'fumadocs-ui/layouts/docs/page';
 import { ViewOptions } from '@/components/page-actions';
-import { appName, baseUrl, pageMetadata, gitConfig } from '@/lib/shared';
+import { appName, pageMetadata, gitConfig } from '@/lib/shared';
+import { blogPostingJsonLd, jsonLdScript } from '@/lib/json-ld';
 
 
 export default async function Page(props: {
@@ -18,29 +19,23 @@ export default async function Page(props: {
   if (!page) notFound();
   const Mdx = page.data.body;
 
-  const articleJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: page.data.title,
+  const articleJsonLd = blogPostingJsonLd({
+    title: page.data.title,
     description: page.data.description,
-    datePublished: new Date(page.data.date).toISOString(),
-    author: {
-      '@type': 'Person',
-      name: page.data.author,
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: appName,
-    },
-    image: `${baseUrl}${getBlogPageImage(page).url}`,
-    mainEntityOfPage: `${baseUrl}${page.url}`,
-  };
+    path: page.url,
+    date: page.data.date,
+    author: page.data.author,
+    image: getBlogPageImage(page).url,
+    markdownUrl: getBlogPageMarkdownUrl(page).url,
+    sourceFile: `content/blog/${page.path}`,
+    blogPath: '/blog',
+  });
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={jsonLdScript(articleJsonLd)}
       />
       <div className="w-full max-w-(--fd-layout-width) mx-auto px-4 flex flex-col items-center py-12">
         <h1 className="mb-2 text-center text-3xl font-bold">{page.data.title}</h1>
@@ -92,5 +87,6 @@ export async function generateMetadata(props: {
     images: getBlogPageImage(page).url,
     publishedTime: new Date(page.data.date).toISOString(),
     authors: page.data.author ? [page.data.author] : undefined,
+    markdownUrl: getBlogPageMarkdownUrl(page).url,
   });
 }

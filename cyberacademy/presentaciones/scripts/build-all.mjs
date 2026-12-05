@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -47,6 +47,102 @@ function entryWithoutPdf(entry) {
 
 const escapeAttr = (value) =>
   value.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+const escapeHtml = (value) =>
+  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+// Contenido de los cursos en el repositorio (para enlazar cada deck con su curso).
+const contentRoot = resolve(root, "../../content/cyberacademy");
+
+/** Página del curso de la presentación: /cyberacademy/<dominio>/<curso> o la de CyberUsuario. */
+function courseUrl(slug) {
+  const [prefix, ...rest] = slug.split("-");
+  const candidates = [
+    [prefix, rest.join("-")],
+    ["cyberusuario", slug],
+    ["cyberusuario", slug.replace(/^curso-/, "curso-de-")],
+  ];
+  const match = candidates.find(
+    ([section, course]) => course && existsSync(join(contentRoot, section, course)),
+  );
+  return match ? `${siteUrl}/cyberacademy/${match[0]}/${match[1]}` : null;
+}
+
+/**
+ * Temario del deck: cada "# Módulo N" va seguido de un "## <tema>" con su nombre.
+ * Se ignoran el headmatter y los bloques de código.
+ */
+function readOutline(entry) {
+  const markdown = readFileSync(join(root, entry), "utf-8")
+    .replace(/^---\r?\n[\s\S]*?\r?\n---/, "")
+    .replace(/```[\s\S]*?```/g, "");
+  const lines = markdown.split(/\r?\n/);
+  const modules = [];
+  for (let i = 0; i < lines.length; i++) {
+    const module = /^# (Módulo \d+)\s*$/.exec(lines[i]);
+    if (!module) continue;
+    const topic = lines.slice(i + 1, i + 4).map((line) => /^## (.+?)(\s*\{.*\})?\s*$/.exec(line)).find(Boolean);
+    modules.push(topic ? `${module[1]}: ${topic[1]}` : module[1]);
+  }
+  const duration = /^duration:\s*(\d+)\s*min/m.exec(readFileSync(join(root, entry), "utf-8"));
+  return { modules, minutes: duration ? Number(duration[1]) : null };
+}
+
+/**
+ * Slidev entrega un <div id="app"></div> vacío: sin JavaScript (como leen GPTBot,
+ * ClaudeBot y la mayoría de rastreadores de IA) la página no tiene texto. Se
+ * rellena con un resumen estático (título, descripción, temario, enlaces) que Vue
+ * reemplaza al montar la presentación, y se agrega un LearningResource. Solo se
+ * modifica el index.html que ya existe: no se crean archivos.
+ */
+function addStaticSummary(deck, deckOut, html) {
+  const url = `${siteUrl}${basePath}/${deck.slug}/`;
+  const course = courseUrl(deck.slug);
+  const { modules, minutes } = readOutline(deck.entry);
+  const pdf = readdirSync(deckOut).find((name) => name.endsWith(".pdf"));
+
+  const summary = [
+    `<main>`,
+    `<h1>${escapeHtml(deck.title)}</h1>`,
+    `<p>${escapeHtml(deck.description)}</p>`,
+    `<p>Presentación del curso en CyberAcademy de DivisionCero: gratuita y en español${minutes ? `, de unos ${minutes} minutos` : ""}.</p>`,
+    modules.length
+      ? `<h2>Temario</h2>\n<ol>${modules.map((m) => `<li>${escapeHtml(m)}</li>`).join("")}</ol>`
+      : "",
+    `<ul>`,
+    course ? `<li><a href="${course}">Ver el curso completo</a></li>` : "",
+    pdf ? `<li><a href="${basePath}/${deck.slug}/${pdf}">Descargar la presentación en PDF</a></li>` : "",
+    `<li><a href="${siteUrl}${basePath}">Todas las presentaciones de CyberAcademy</a></li>`,
+    `</ul>`,
+    `</main>`,
+  ].filter(Boolean).join("\n");
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    name: deck.title,
+    description: deck.description,
+    url,
+    inLanguage: "es",
+    learningResourceType: "Presentation",
+    isAccessibleForFree: true,
+    ...(minutes ? { timeRequired: `PT${minutes}M` } : {}),
+    ...(modules.length ? { teaches: modules.map((m) => m.replace(/^Módulo \d+: /, "")) } : {}),
+    ...(course ? { isPartOf: { "@type": "Course", name: deck.title, url: course } } : {}),
+    provider: {
+      "@type": "EducationalOrganization",
+      "@id": `${siteUrl}/cyberacademy#organization`,
+      name: "CyberAcademy",
+      url: `${siteUrl}/cyberacademy`,
+    },
+    publisher: { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: "DivisionCero" },
+  };
+  // `<` escapado para que ningún texto cierre el <script> antes de tiempo.
+  const ldScript = `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>`;
+
+  return html
+    .replace('<div id="app"></div>', `<div id="app">\n${summary}\n</div>`)
+    .replace("</head>", `${ldScript}\n</head>`);
+}
 
 // Slidev ignora `htmlAttrs.lang`, usa el `info` en markdown como description y
 // no emite canonical ni og:url; se corrige el <head> generado para SEO.
@@ -80,6 +176,7 @@ function fixDeckHead(deck, deckOut) {
     deck.noindex ? `<meta name="robots" content="noindex, follow">` : "",
   ].filter(Boolean);
   html = html.replace("</head>", `${extra.join("\n")}\n</head>`);
+  if (!deck.noindex) html = addStaticSummary(deck, deckOut, html);
 
   writeFileSync(file, html);
 }

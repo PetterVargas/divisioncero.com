@@ -10,7 +10,6 @@ import { ToolFullscreen } from '@/components/herramientas/tool-fullscreen';
 import { CountryDialog } from './_components/country-dialog';
 import { FloatingNavMenu } from './_components/floating-nav-menu';
 import { MapCosmicBackground } from './_components/map-cosmic-background';
-import { RadarSweep } from './_components/radar-sweep';
 import type { CountryDetails } from './_lib/types';
 import { useCountryData } from './_lib/use-country-data';
 
@@ -126,7 +125,6 @@ export default function CyberMapPage() {
     <ToolFullscreen className="bg-background flex h-[calc(100vh-160px)] min-h-[700px] w-full items-center justify-center overflow-hidden">
       <h1 className="sr-only">CyberMap: mapa mundial interactivo de amenazas y ciberataques</h1>
       <MapCosmicBackground className="pointer-events-none absolute inset-0 z-0" />
-      <RadarSweep className="pointer-events-none absolute inset-0 z-[2]" />
       <TransformWrapper
         initialScale={1.15}
         minScale={0.5}

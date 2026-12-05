@@ -61,6 +61,7 @@ export async function generateMetadata(props: PageProps<'/docs/ciberseguridad-em
   if (!page) notFound();
 
   return pageMetadata({
+    markdownUrl: getCiberseguridadEmpresarialPageMarkdownUrl(page).url,
     // Sin traducción propia, la canónica es la versión en español.
     path: page.url,
     title: page.data.title,

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { appName, baseUrl, homeImageRoute, rssAlternateTypes } from './shared';
+import { alternateTypes } from '@/lib/shared';
 
 // Next.js replaces `openGraph`/`twitter` wholesale per route segment instead of
 // deep-merging with the parent, so every page must restate its own title and
@@ -14,8 +15,10 @@ export function buildPageMetadata(opts: {
   type?: 'website' | 'article';
   publishedTime?: string;
   authors?: string[];
+  /** Ruta de la versión en Markdown de la página, si la tiene. */
+  markdownUrl?: string;
 }): Metadata {
-  const { title, description, path, image, type = 'website', publishedTime, authors } = opts;
+  const { title, description, path, image, type = 'website', publishedTime, authors, markdownUrl } = opts;
   const url = `${baseUrl}${path}`;
   const images = image ?? homeImageRoute;
 
@@ -25,7 +28,7 @@ export function buildPageMetadata(opts: {
     authors: authors?.map((name) => ({ name })),
     alternates: {
       canonical: url,
-      types: rssAlternateTypes,
+      types: alternateTypes(markdownUrl, rssAlternateTypes),
     },
     openGraph: {
       title,

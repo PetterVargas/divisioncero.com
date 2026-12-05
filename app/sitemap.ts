@@ -1,5 +1,4 @@
 import type { MetadataRoute } from 'next';
-import { execFileSync } from 'node:child_process';
 import { ciberseguridadEmpresarialSource, selfHostingSource, blog, releases, legal } from '@/lib/source';
 import { frameworkSource, sgxSource } from '@/lib/kudo/source';
 import { cyberusuarioSource, cyberguardianSource, allDomainSources } from '@/lib/cyberacademy/source';
@@ -7,43 +6,9 @@ import { domains } from '@/lib/cyberacademy/shared';
 import { getDeckGroups } from '@/lib/cyberacademy/presentaciones';
 import { baseUrl } from '@/lib/shared';
 import { tools } from '@/lib/herramientas/tools';
+import { getGitLastModified } from '@/lib/git';
 
 export const revalidate = false;
-
-function git(args: string[]): string {
-  return execFileSync('git', args, { cwd: process.cwd(), encoding: 'utf-8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-}
-
-/**
- * Cloudflare clona el repo superficialmente (solo el último commit): ahí `git log`
- * le da a cada archivo la fecha de HEAD y el sitemap reporta que las ~1.260 URLs
- * cambiaron en el mismo segundo, con lo que Google deja de confiar en `lastmod`.
- * Se intenta traer la historia completa; si no se puede, se omite `lastmod`.
- */
-const hasFullHistory = (() => {
-  try {
-    if (git(['rev-parse', '--is-shallow-repository']) !== 'true') return true;
-    git(['fetch', '--unshallow', '--quiet']);
-    return git(['rev-parse', '--is-shallow-repository']) !== 'true';
-  } catch {
-    return false;
-  }
-})();
-
-// Fecha del último commit que tocó la ruta, para no reportar en cada build que
-// todo el sitio cambió. Si git o su historia no están disponibles se omite el campo.
-function getGitLastModified(path: string): Date | undefined {
-  if (!hasFullHistory) return undefined;
-  try {
-    const output = execFileSync('git', ['log', '-1', '--format=%cI', '--', path], {
-      cwd: process.cwd(),
-      encoding: 'utf-8',
-    }).trim();
-    return output ? new Date(output) : undefined;
-  } catch {
-    return undefined;
-  }
-}
 
 // Páginas propias del sitio.
 const staticRoutes: { path: string; source: string }[] = [
@@ -62,9 +27,12 @@ const staticRoutes: { path: string; source: string }[] = [
   { path: '/herramientas', source: 'app/herramientas' },
 ];
 
-/** Entrada del sitemap de una ruta. */
+/**
+ * Entrada del sitemap de una ruta. La raíz va sin barra final, igual que el
+ * canonical que Next genera para ella.
+ */
 function entry(path: string, lastModified?: Date): MetadataRoute.Sitemap {
-  return [{ url: `${baseUrl}${path || '/'}`, lastModified }];
+  return [{ url: `${baseUrl}${path}`, lastModified }];
 }
 
 // Secciones de Kudo y CyberAcademy con el directorio de su contenido.

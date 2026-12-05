@@ -9,6 +9,7 @@ import { releases, getReleasePageImage, getReleasePageMarkdownUrl } from '@/lib/
 import { MarkdownCopyButton } from 'fumadocs-ui/layouts/docs/page';
 import { ViewOptions } from '@/components/page-actions';
 import { appName, pageMetadata, gitConfig } from '@/lib/shared';
+import { blogPostingJsonLd, jsonLdScript } from '@/lib/json-ld';
 
 
 export default async function Page(props: {
@@ -19,9 +20,20 @@ export default async function Page(props: {
 
   if (!page) notFound();
   const Mdx = page.data.body;
+  const releaseJsonLd = blogPostingJsonLd({
+    title: `${page.data.title} (${page.data.version})`,
+    description: page.data.description,
+    path: page.url,
+    date: page.data.date,
+    image: getReleasePageImage(page).url,
+    markdownUrl: getReleasePageMarkdownUrl(page).url,
+    sourceFile: `content/release/${page.path}`,
+    blogPath: '/releases',
+  });
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(releaseJsonLd)} />
       <div className="w-full max-w-(--fd-layout-width) mx-auto px-4 flex flex-col items-center py-12">
         <Link
           href="/releases"
@@ -82,5 +94,6 @@ export async function generateMetadata(props: {
     type: 'article',
     images: getReleasePageImage(page).url,
     publishedTime: new Date(page.data.date).toISOString(),
+    markdownUrl: getReleasePageMarkdownUrl(page).url,
   });
 }

@@ -1,7 +1,10 @@
+import { absoluteLinks } from '@/lib/llms';
 import { frameworkDocs, sgxDocs } from 'collections/server';
 import { loader } from 'fumadocs-core/source';
+import { organizationRef } from '@/lib/shared';
+import { getGitLastModified } from '@/lib/git';
 import {
-  baseUrl, kudoUrl,
+  baseUrl, kudoUrl, contentDir, gitConfig,
   frameworkRoute, frameworkImageRoute, frameworkContentRoute,
   sgxRoute, sgxImageRoute, sgxContentRoute,
 } from './shared';
@@ -40,7 +43,8 @@ export function getSgxPageMarkdownUrl(page: (typeof sgxSource)['$inferPage']) {
 
 export async function getLLMText(page: (typeof frameworkSource)['$inferPage'] | (typeof sgxSource)['$inferPage']) {
   const processed = await page.data.getText('processed');
-  return `# ${page.data.title} (${page.url})\n\n${processed}`;
+  // URLs absolutas: el Markdown se lee fuera del sitio (LLM, agentes, copiar y pegar).
+  return `# ${page.data.title} (${baseUrl}${page.url})\n\n${absoluteLinks(processed)}`;
 }
 
 export function getBreadcrumbJsonLd(
@@ -76,6 +80,63 @@ export function getBreadcrumbJsonLd(
       name: item.name,
       item: item.url,
     })),
+  };
+}
+
+/** `@id` del Kudo Framework como obra (ver `kudoJsonLd`). */
+export const kudoId = `${kudoUrl}#kudo`;
+
+/** Kudo Framework: obra open-source (licencia MIT del repositorio), gratuita y en español. */
+export function kudoJsonLd(description: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    '@id': kudoId,
+    name: 'Kudo Framework',
+    alternateName: 'Kudo',
+    description,
+    url: kudoUrl,
+    inLanguage: 'es',
+    isAccessibleForFree: true,
+    license: `https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/LICENSE`,
+    sameAs: `https://github.com/${gitConfig.user}/${gitConfig.repo}/tree/${gitConfig.branch}/${contentDir}`,
+    author: organizationRef,
+    publisher: organizationRef,
+    genre: 'Framework de ciberseguridad',
+    keywords: 'ciberseguridad, SGSI, controles de ciberseguridad, políticas de seguridad, OSCAL, LatAm',
+    hasPart: [
+      { '@type': 'CreativeWork', name: 'Kudo Framework: dominios y controles', url: `${baseUrl}${frameworkRoute}` },
+      { '@type': 'CreativeWork', name: 'SGX: políticas y procedimientos', url: `${baseUrl}${sgxRoute}` },
+    ],
+  };
+}
+
+/**
+ * TechArticle de una página del framework o del SGX: forma parte de Kudo
+ * (`isPartOf` → `kudoId`), con `dateModified` desde git y su versión en Markdown.
+ */
+export function getTechArticleJsonLd(
+  page: { url: string; path: string },
+  seo: { title: string; description: string },
+  section: 'framework' | 'sgx',
+  markdownUrl: string,
+) {
+  const url = `${baseUrl}${page.url}`;
+  const dateModified = getGitLastModified(`${contentDir}/${section}/${page.path}`)?.toISOString();
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: seo.title,
+    description: seo.description,
+    url,
+    inLanguage: 'es',
+    isAccessibleForFree: true,
+    ...(dateModified ? { dateModified } : {}),
+    author: organizationRef,
+    publisher: organizationRef,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    isPartOf: { '@type': 'CreativeWork', '@id': kudoId, name: 'Kudo Framework', url: kudoUrl },
+    encoding: { '@type': 'MediaObject', encodingFormat: 'text/markdown', contentUrl: `${baseUrl}${markdownUrl}` },
   };
 }
 

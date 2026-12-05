@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "build": "pnpm build:presentaciones && pnpm museo:update && pnpm build:next",
-    "build:next": "pnpm static:generate && next build --webpack",
+    "build:next": "pnpm git:unshallow && pnpm static:generate && next build --webpack",
+    "git:unshallow": "[ \"$(git rev-parse --is-shallow-repository 2>/dev/null)\" = true ] && git fetch --unshallow --quiet || true",
     "static:generate": "pnpm kudo:herramientas && fumadocs-mdx && tsx --import ./scripts/register-mdx.ts ./scripts/og-generate.tsx && tsx --import ./scripts/register-mdx.ts ./scripts/search-generate.ts",
     "build:presentaciones": "pnpm --dir cyberacademy/presentaciones install --frozen-lockfile && PRESENTACIONES_OUT_DIR=../../public/cyberacademy/presentaciones pnpm --dir cyberacademy/presentaciones build",
     "dev": "next dev",
@@ -22,6 +23,7 @@
     "museo:fetch": "tsx scripts/herramientas/museo-fetch.ts",
     "museo:process": "tsx scripts/herramientas/museo-process.ts",
     "museo:update": "pnpm run museo:fetch && pnpm run museo:process",
+    "fuentes-abiertas:generate": "tsx scripts/herramientas/fuentes-abiertas-mdx.ts",
     "kudo:sgx": "tsx scripts/kudo/sync-sgx-documentos.ts",
     "kudo:oscal": "tsx scripts/kudo/oscal-generate.ts",
     "kudo:oscal:xml": "bash scripts/kudo/oscal-to-xml.sh",

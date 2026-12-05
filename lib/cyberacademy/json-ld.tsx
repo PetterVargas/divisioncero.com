@@ -1,31 +1,37 @@
 import { appName, baseUrl, academyUrl } from './shared';
+import { organizationId, organizationRef, logoUrl, socialProfiles, websiteId } from '@/lib/shared';
 
-const logoUrl = `${baseUrl}/android-chrome-512x512.png`;
+/**
+ * CyberAcademy es una EducationalOrganization propia, pero parte de DivisionCero
+ * (`parentOrganization` → el `@id` de la Organization del layout raíz): así los
+ * buscadores y los LLM la relacionan con la misma entidad en vez de con otra.
+ */
+export const academyId = `${academyUrl}#organization`;
 
-const sameAs = [
-  'https://x.com/divisioncero',
-  'https://github.com/PetterVargas',
-  'https://linkedin.com/company/divisioncero',
-  'https://facebook.com/divisioncerocom',
-  'https://instagram.com/divisioncero',
-  'https://youtube.com/@divisioncero',
-  'https://tiktok.com/@divisioncero',
-];
+const academyRef = { '@type': 'EducationalOrganization', '@id': academyId, name: appName, url: academyUrl };
 
 export function organizationJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'EducationalOrganization',
+    '@id': academyId,
     name: appName,
-    alternateName: 'DivisionCero',
+    alternateName: 'CyberAcademy DivisionCero',
+    description: 'Cursos gratuitos de ciberseguridad en español, organizados según los dominios del Kudo Framework.',
     url: academyUrl,
     logo: logoUrl,
-    sameAs,
+    inLanguage: 'es',
+    parentOrganization: { '@id': organizationId },
+    sameAs: socialProfiles,
   };
 }
 
-export function courseJsonLd(opts: { name: string; description?: string; url: string }) {
-  const { name, description, url } = opts;
+/**
+ * Curso. Google exige `offers` y, en `hasCourseInstance`, `courseMode` y
+ * `courseWorkload` (o `courseSchedule`) para mostrarlo como resultado enriquecido.
+ */
+export function courseJsonLd(opts: { name: string; description?: string; url: string; workload?: string }) {
+  const { name, description, url, workload } = opts;
   return {
     '@context': 'https://schema.org',
     '@type': 'Course',
@@ -33,17 +39,38 @@ export function courseJsonLd(opts: { name: string; description?: string; url: st
     description: description || name,
     url,
     inLanguage: 'es',
-    provider: {
-      '@type': 'EducationalOrganization',
-      name: appName,
-      url: academyUrl,
-      sameAs: academyUrl,
+    provider: academyRef,
+    publisher: organizationRef,
+    offers: {
+      '@type': 'Offer',
+      category: 'Free',
+      price: 0,
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      url,
     },
     hasCourseInstance: {
       '@type': 'CourseInstance',
-      courseMode: 'online',
+      courseMode: 'Online',
       inLanguage: 'es',
+      ...(workload ? { courseWorkload: workload } : {}),
     },
+    isAccessibleForFree: true,
+  };
+}
+
+/** Portada de una ruta o dominio: la colección de sus cursos, no un curso en sí. */
+export function collectionPageJsonLd(opts: { name: string; description?: string; url: string }) {
+  const { name, description, url } = opts;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name,
+    description: description || name,
+    url,
+    inLanguage: 'es',
+    isPartOf: { '@type': 'WebSite', '@id': websiteId },
+    publisher: academyRef,
     isAccessibleForFree: true,
   };
 }
@@ -53,8 +80,9 @@ export function learningResourceJsonLd(opts: {
   description?: string;
   url: string;
   courseName: string;
+  courseUrl?: string;
 }) {
-  const { name, description, url, courseName } = opts;
+  const { name, description, url, courseName, courseUrl } = opts;
   return {
     '@context': 'https://schema.org',
     '@type': 'LearningResource',
@@ -66,9 +94,10 @@ export function learningResourceJsonLd(opts: {
     isPartOf: {
       '@type': 'Course',
       name: courseName,
-      provider: { '@type': 'EducationalOrganization', name: appName, url: academyUrl },
+      ...(courseUrl ? { url: courseUrl } : {}),
+      provider: academyRef,
     },
-    provider: { '@type': 'EducationalOrganization', name: appName, url: academyUrl },
+    provider: academyRef,
   };
 }
 
@@ -95,28 +124,6 @@ export function breadcrumbJsonLd(items: { name: string; url?: string }[], curren
       name: item.name,
       item: item.url,
     })),
-  };
-}
-
-export function articleJsonLd(opts: {
-  title: string;
-  description?: string;
-  url: string;
-  datePublished: string;
-  author?: string;
-}) {
-  const { title, description, url, datePublished, author } = opts;
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: title,
-    description,
-    url,
-    datePublished,
-    inLanguage: 'es',
-    author: author ? { '@type': 'Person', name: author } : undefined,
-    publisher: { '@type': 'EducationalOrganization', name: appName, url: academyUrl, logo: { '@type': 'ImageObject', url: logoUrl } },
-    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   };
 }
 

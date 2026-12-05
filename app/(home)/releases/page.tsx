@@ -2,6 +2,9 @@ import Link from 'next/link';
 import { releases } from '@/lib/source';
 import { Rocket } from 'lucide-react';
 import { pageMetadata } from '@/lib/shared';
+import { blogJsonLd, jsonLdScript } from '@/lib/json-ld';
+
+const releasesDescription = 'Lanzamientos y actualizaciones sobre la plataforma DivisionCero.';
 import { HeroGridPage } from '@/components/hero-grid-page';
 
 
@@ -12,8 +15,16 @@ export default function ReleaseIndexPage() {
     new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
   );
 
+  const jsonLd = blogJsonLd({
+    name: 'Releases de DivisionCero',
+    description: releasesDescription,
+    path: '/releases',
+    posts: sortedPosts.map((post) => ({ title: post.data.title, path: post.url, date: post.data.date })),
+  });
+
   return (
     <HeroGridPage>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(jsonLd)} />
       <main className="relative z-10 grow w-full max-w-(--fd-layout-width) mx-auto px-4 py-12">
         <div className="text-center mb-16">
           <div className="flex flex-col items-center justify-center mb-4">
@@ -63,6 +74,6 @@ export function generateMetadata() {
   return pageMetadata({
     path: '/releases',
     title: 'Releases',
-    description: 'Lanzamientos y actualizaciones sobre la plataforma DivisionCero.',
+    description: releasesDescription,
   });
 }

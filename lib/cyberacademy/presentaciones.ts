@@ -61,3 +61,65 @@ export function getDeckGroups(): DeckGroup[] {
 
   return groups.filter((group) => group.decks.length > 0);
 }
+
+// ─── Carga de trabajo de un curso (schema.org `courseWorkload`) ──────────────────
+
+const contentRoot = path.join(process.cwd(), 'content', 'cyberacademy');
+const slidesRoot = path.join(process.cwd(), 'cyberacademy', 'presentaciones', 'slides');
+const WORDS_PER_MINUTE = 180;
+
+/** Presentación del curso: `<dominio>-<curso>` o, en CyberUsuario, el slug del curso. */
+function findCourseDeck(section: string, courseSlug: string) {
+  const raw = JSON.parse(fs.readFileSync(decksPath, 'utf-8')) as { slug: string; entry: string }[];
+  const candidates = [`${section}-${courseSlug}`, courseSlug, courseSlug.replace(/^curso-de-/, 'curso-')];
+  return raw.find((deck) => candidates.includes(deck.slug));
+}
+
+function deckMinutes(entry: string): number {
+  try {
+    const markdown = fs.readFileSync(path.join(slidesRoot, '..', entry), 'utf-8');
+    const match = /^duration:\s*(\d+)\s*min/m.exec(markdown);
+    return match ? Number(match[1]) : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function readingMinutes(dir: string): number {
+  let words = 0;
+  const walk = (current: string) => {
+    for (const item of fs.readdirSync(current, { withFileTypes: true })) {
+      const full = path.join(current, item.name);
+      if (item.isDirectory()) walk(full);
+      else if (item.name.endsWith('.mdx')) {
+        const text = fs.readFileSync(full, 'utf-8').replace(/^(import|export) .*$/gm, '');
+        words += text.split(/\s+/).filter(Boolean).length;
+      }
+    }
+  };
+  walk(dir);
+  return words / WORDS_PER_MINUTE;
+}
+
+const workloadCache = new Map<string, string | undefined>();
+
+/**
+ * Duración estimada del curso en ISO 8601 (p. ej. `PT1H5M`): lectura de todas sus
+ * lecciones más la duración declarada de su presentación, redondeada a 5 minutos.
+ * `undefined` si el curso no existe en `content/cyberacademy/<section>/<curso>`.
+ */
+export function getCourseWorkload(section: string, courseSlug: string): string | undefined {
+  const key = `${section}/${courseSlug}`;
+  if (workloadCache.has(key)) return workloadCache.get(key);
+  const dir = path.join(contentRoot, section, courseSlug);
+  let result: string | undefined;
+  if (fs.existsSync(dir)) {
+    const deck = findCourseDeck(section, courseSlug);
+    const total = Math.max(5, Math.round((readingMinutes(dir) + (deck ? deckMinutes(deck.entry) : 0)) / 5) * 5);
+    const hours = Math.floor(total / 60);
+    const minutes = total % 60;
+    result = `PT${hours ? `${hours}H` : ''}${minutes ? `${minutes}M` : ''}`;
+  }
+  workloadCache.set(key, result);
+  return result;
+}

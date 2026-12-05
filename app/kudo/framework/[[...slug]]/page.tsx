@@ -1,5 +1,5 @@
 
-import { frameworkSource, getFrameworkPageImage, getFrameworkPageMarkdownUrl, getBreadcrumbJsonLd, getSeoMeta } from '@/lib/kudo/source';
+import { frameworkSource, getFrameworkPageImage, getFrameworkPageMarkdownUrl, getBreadcrumbJsonLd, getSeoMeta, getTechArticleJsonLd } from '@/lib/kudo/source';
 import {
   DocsBody,
   DocsDescription,
@@ -11,6 +11,7 @@ import { ViewOptions } from '@/components/page-actions';
 import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
+import { alternateTypes } from '@/lib/shared';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { gitConfig, contentDir, frameworkRoute, defaultOpenGraph } from '@/lib/kudo/shared';
 export default async function Page(props: PageProps<'/kudo/framework/[[...slug]]'>) {
@@ -21,12 +22,17 @@ export default async function Page(props: PageProps<'/kudo/framework/[[...slug]]
   const MDX = page.data.body;
   const markdownUrl = getFrameworkPageMarkdownUrl(page).url;
   const breadcrumbJsonLd = getBreadcrumbJsonLd(frameworkSource, page, 'Framework', frameworkRoute);
+  const articleJsonLd = getTechArticleJsonLd(page, getSeoMeta(frameworkSource, page), 'framework', markdownUrl);
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
       <DocsPage toc={page.data.toc} full={page.data.full}>
         <DocsTitle>{page.data.title}</DocsTitle>
@@ -65,6 +71,7 @@ export async function generateMetadata(props: PageProps<'/kudo/framework/[[...sl
     description,
     alternates: {
       canonical: page.url,
+      types: alternateTypes(getFrameworkPageMarkdownUrl(page).url, {}),
     },
     openGraph: {
       ...defaultOpenGraph,
