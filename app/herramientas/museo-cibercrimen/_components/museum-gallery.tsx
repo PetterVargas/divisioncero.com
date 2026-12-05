@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { Landmark } from 'lucide-react';
 
 import { useMuseumPhotos } from '../_lib/use-museum-photos';
-import type { GalleryPhoto } from '../_lib/types';
 import { PhotoDialog } from './photo-dialog';
 
 function GallerySkeleton() {
@@ -23,7 +22,7 @@ function GallerySkeleton() {
 
 export function MuseumGallery() {
   const { photos, loading, error } = useMuseumPhotos();
-  const [selected, setSelected] = useState<GalleryPhoto | null>(null);
+  const [selected, setSelected] = useState<number | null>(null);
 
   if (loading) {
     return <GallerySkeleton />;
@@ -43,11 +42,11 @@ export function MuseumGallery() {
   return (
     <>
       <div className="columns-2 gap-4 sm:columns-3 lg:columns-4">
-        {photos.map((photo) => (
+        {photos.map((photo, i) => (
           <div key={photo.id} className="mb-4 break-inside-avoid overflow-hidden rounded-lg border border-border">
             <button
               type="button"
-              onClick={() => setSelected(photo)}
+              onClick={() => setSelected(i)}
               className="focus-visible:ring-ring group block w-full overflow-hidden focus-visible:ring-2 focus-visible:outline-none"
             >
               <img
@@ -76,7 +75,7 @@ export function MuseumGallery() {
         ))}
       </div>
 
-      <PhotoDialog photo={selected} onClose={() => setSelected(null)} />
+      <PhotoDialog photos={photos} index={selected} onIndexChange={setSelected} onClose={() => setSelected(null)} />
     </>
   );
 }
